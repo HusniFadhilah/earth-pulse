@@ -46,3 +46,40 @@ def expansion_types(new: np.ndarray, old: np.ndarray) -> np.ndarray:
         share = old[win][ring].mean() if ring.any() else 0.0
         out[win][patch] = 1 if share > 0.5 else 2 if share > 0 else 3
     return out
+
+
+def green_access(green: np.ndarray, built: np.ndarray, pixel_m: float, min_patch_px: int, max_dist_m: float):
+    """Green patches of at least `min_patch_px`, and the built pixels within `max_dist_m` (straight line) of one."""
+    labels, n = ndimage.label(green, structure=np.ones((3, 3), bool))
+    sizes = np.bincount(labels.ravel(), minlength=n + 1)
+    sizes[0] = 0
+    patches = sizes[labels] >= min_patch_px
+    if not patches.any():
+        return patches, np.zeros_like(built), built.copy()
+    near = built & (ndimage.distance_transform_edt(~patches) * pixel_m <= max_dist_m)
+    return patches, near, built & ~near
+
+
+def paddy_cycles(vh_db: np.ndarray, days: np.ndarray, flood_db: float = -19.0, rise_db: float = 6.0,
+                 window: tuple[int, int] = (20, 100), gap_days: int = 90) -> np.ndarray:
+    """Count flood-then-growth events per pixel in a radar time series shaped (time, rows, cols).
+
+    An event starts at a low (flooded) VH value that rises by at least `rise_db` within `window` days.
+    Events closer than `gap_days` count once. This is the usual paddy signature, not a confirmed crop map.
+    """
+    count = np.zeros(vh_db.shape[1:], "uint8")
+    last = np.full(vh_db.shape[1:], -10**6, "int32")
+    for i, day in enumerate(days):
+        later = (days >= day + window[0]) & (days <= day + window[1])
+        if not later.any():
+            continue
+        peak = np.nanmax(np.where(np.isfinite(vh_db[later]), vh_db[later], -99.0), axis=0)
+        event = (vh_db[i] < flood_db) & (peak - vh_db[i] >= rise_db) & (day - last >= gap_days)
+        count += event
+        last[event] = day
+    return count
+
+
+def persistent_shift(a1: np.ndarray, a2: np.ndarray, b1: np.ndarray, b2: np.ndarray) -> np.ndarray:
+    """True where the property is absent in both early maps and present in both late maps."""
+    return ~a1 & ~a2 & b1 & b2

@@ -1,0 +1,96 @@
+{
+ "periods": [
+  "1997",
+  "2005",
+  "2015",
+  "2021",
+  "2026"
+ ],
+ "early": [
+  "1997",
+  "2005"
+ ],
+ "late": [
+  "2021",
+  "2026"
+ ],
+ "zone": [
+  "Tugu",
+  "Semarang Barat",
+  "Semarang Utara",
+  "Genuk"
+ ],
+ "to_water_ha": 129.4,
+ "to_land_ha": 462.7,
+ "yearly": [
+  {
+   "label": "1997",
+   "water_ha": 2340.5
+  },
+  {
+   "label": "2005",
+   "water_ha": 2490.7
+  },
+  {
+   "label": "2015",
+   "water_ha": 2289.6
+  },
+  {
+   "label": "2021",
+   "water_ha": 1937.6
+  },
+  {
+   "label": "2026",
+   "water_ha": 2012.9
+  }
+ ],
+ "layer": "coast_change.png",
+ "corners": [
+  [
+   110.2671166,
+   -6.9277111
+  ],
+  [
+   110.5091812,
+   -6.9277111
+  ],
+  [
+   110.5091812,
+   -7.1147217
+  ],
+  [
+   110.2671166,
+   -7.1147217
+  ]
+ ],
+ "districts": [
+  {
+   "name": "Tugu",
+   "water_1997_ha": 1298.7,
+   "water_2026_ha": 1312.6,
+   "to_water_ha": 83.1,
+   "to_land_ha": 181.8
+  },
+  {
+   "name": "Semarang Utara",
+   "water_1997_ha": 148.0,
+   "water_2026_ha": 139.1,
+   "to_water_ha": 29.2,
+   "to_land_ha": 29.4
+  },
+  {
+   "name": "Genuk",
+   "water_1997_ha": 458.1,
+   "water_2026_ha": 371.1,
+   "to_water_ha": 13.8,
+   "to_land_ha": 29.2
+  },
+  {
+   "name": "Semarang Barat",
+   "water_1997_ha": 435.8,
+   "water_2026_ha": 190.1,
+   "to_water_ha": 3.4,
+   "to_land_ha": 222.2
+  }
+ ]
+}

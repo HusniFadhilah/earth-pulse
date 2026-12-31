@@ -6,7 +6,7 @@ Ini **MVP**, bukan seluruh spesifikasi. Yang sudah jalan: satu alur lengkap deng
 Kota Semarang (musim kemarau 2019, 2021, 2024, 2026), aplikasi web dwibahasa, API analisis, laporan, dan ekspor GIS.
 
 Tambahan untuk pilot: radar Sentinel-1, riwayat Landsat 1997-2026 beserta suhu permukaan, model U-Net, alat anotasi
-dan penilaian akurasi, simulasi pertumbuhan lahan terbangun, pemantauan terjadwal, serta modul Panas, Air, dan Perkotaan per kecamatan.
+dan penilaian akurasi, simulasi pertumbuhan lahan terbangun, pemantauan terjadwal, serta modul Panas, Air, Perkotaan, Ruang Hijau, Pertanian, dan Pesisir per kecamatan.
 Semua angka luas adalah **estimasi peta awal**: belum ada data referensi lapangan.
 
 ## Menjalankan

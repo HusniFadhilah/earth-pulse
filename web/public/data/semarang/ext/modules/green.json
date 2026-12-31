@@ -1,0 +1,170 @@
+{
+ "years": [
+  "2019",
+  "2021",
+  "2024",
+  "2026"
+ ],
+ "last": "2026",
+ "min_patch_ha": 0.5,
+ "distance_m": 300,
+ "near_pct": 88.4,
+ "far_ha": 1923.4,
+ "tree_loss_ha": 183.2,
+ "loss_to_pct": {
+  "1": 0.3,
+  "3": 32.0,
+  "4": 18.7,
+  "5": 44.7,
+  "6": 4.3
+ },
+ "layer": "green_access.png",
+ "corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
+ ],
+ "districts": [
+  {
+   "name": "Semarang Barat",
+   "green_pct": 18.6,
+   "tree_pct": 4.6,
+   "near_pct": 76.0,
+   "far_ha": 349.4,
+   "tree_loss_ha": 1.6
+  },
+  {
+   "name": "Semarang Tengah",
+   "green_pct": 2.7,
+   "tree_pct": 0.8,
+   "near_pct": 37.0,
+   "far_ha": 305.6,
+   "tree_loss_ha": 0.1
+  },
+  {
+   "name": "Semarang Utara",
+   "green_pct": 7.0,
+   "tree_pct": 1.0,
+   "near_pct": 70.5,
+   "far_ha": 229.2,
+   "tree_loss_ha": 0.3
+  },
+  {
+   "name": "Semarang Selatan",
+   "green_pct": 7.5,
+   "tree_pct": 3.4,
+   "near_pct": 66.9,
+   "far_ha": 178.4,
+   "tree_loss_ha": 0.4
+  },
+  {
+   "name": "Tembalang",
+   "green_pct": 27.9,
+   "tree_pct": 13.1,
+   "near_pct": 90.8,
+   "far_ha": 176.1,
+   "tree_loss_ha": 15.5
+  },
+  {
+   "name": "Semarang Timur",
+   "green_pct": 8.7,
+   "tree_pct": 0.8,
+   "near_pct": 61.9,
+   "far_ha": 169.8,
+   "tree_loss_ha": 0.2
+  },
+  {
+   "name": "Pedurungan",
+   "green_pct": 19.1,
+   "tree_pct": 6.5,
+   "near_pct": 93.6,
+   "far_ha": 105.4,
+   "tree_loss_ha": 9.1
+  },
+  {
+   "name": "Genuk",
+   "green_pct": 21.5,
+   "tree_pct": 4.3,
+   "near_pct": 93.0,
+   "far_ha": 101.6,
+   "tree_loss_ha": 11.1
+  },
+  {
+   "name": "Banyumanik",
+   "green_pct": 39.1,
+   "tree_pct": 28.3,
+   "near_pct": 95.3,
+   "far_ha": 74.0,
+   "tree_loss_ha": 17.6
+  },
+  {
+   "name": "Gayamsari",
+   "green_pct": 10.9,
+   "tree_pct": 1.8,
+   "near_pct": 90.2,
+   "far_ha": 46.3,
+   "tree_loss_ha": 0.4
+  },
+  {
+   "name": "Candisari",
+   "green_pct": 12.9,
+   "tree_pct": 8.7,
+   "near_pct": 94.2,
+   "far_ha": 31.3,
+   "tree_loss_ha": 2.1
+  },
+  {
+   "name": "Gajahmungkur",
+   "green_pct": 28.7,
+   "tree_pct": 20.1,
+   "near_pct": 95.8,
+   "far_ha": 26.4,
+   "tree_loss_ha": 2.2
+  },
+  {
+   "name": "Ngaliyan",
+   "green_pct": 16.3,
+   "tree_pct": 10.0,
+   "near_pct": 93.6,
+   "far_ha": 22.0,
+   "tree_loss_ha": 1.2
+  },
+  {
+   "name": "Gunungpati",
+   "green_pct": 67.3,
+   "tree_pct": 61.1,
+   "near_pct": 99.4,
+   "far_ha": 7.0,
+   "tree_loss_ha": 44.9
+  },
+  {
+   "name": "Tugu",
+   "green_pct": 17.4,
+   "tree_pct": 4.9,
+   "near_pct": 99.0,
+   "far_ha": 5.6,
+   "tree_loss_ha": 1.3
+  },
+  {
+   "name": "Mijen",
+   "green_pct": 57.8,
+   "tree_pct": 49.0,
+   "near_pct": 100.0,
+   "far_ha": 0.1,
+   "tree_loss_ha": 58.4
+  }
+ ]
+}

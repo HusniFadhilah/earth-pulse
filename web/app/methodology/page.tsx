@@ -25,7 +25,6 @@ export default function Page() {
   const missing: [string, string][] = [
     ["DeepLabV3+, SegFormer and foundation models", "DeepLabV3+, SegFormer, dan foundation model"],
     ["Optical–radar fusion models and flood-event mapping", "Model fusi optik–radar dan pemetaan kejadian banjir"],
-    ["Dedicated green space, agriculture and coast modules", "Modul khusus ruang hijau, pertanian, dan pesisir"],
     ["Accounts, billing, multi-tenancy, shared annotations, e-mail alerts", "Akun, penagihan, multi-tenant, anotasi bersama, notifikasi e-mail"],
   ];
   return (

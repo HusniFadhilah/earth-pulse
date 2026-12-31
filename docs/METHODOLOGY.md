@@ -42,6 +42,13 @@
 - **Heat**: Landsat surface temperature minus the city land median of the same period; a persistent hotspot is in
   the hottest 10% in at least 4 of 5 periods. Tree-cover comparison uses land below 50 m to limit the effect of hills.
 - **Water**: counted only where optical and radar water agree; new or lost water needs both sensors on both dates.
+- **Green space**: patches of trees or shrub/grass of at least 0.5 ha; built-up pixels are near if a patch is within
+  300 m in a straight line. Tree-loss totals are the pipeline's persistent figures.
+- **Agriculture**: a paddy candidate has a Sentinel-1 VH value below -19 dB that rises at least 6 dB within 20 to 100
+  days (one year of scenes, one orbit). Ponds, built-up land and strips thinner than three pixels are excluded.
+  Results are shown with other thresholds because the area depends strongly on them.
+- **Coast**: Landsat water/land in four coastal districts, counted as changed only if consistent in the two earliest
+  and the two latest periods.
 - **Urban growth**: the persistent built-up gain patches, typed by how much of their one-pixel ring was already built
   (over half: infill; some: edge; none: outlying; Liu et al. 2010).
 

@@ -116,3 +116,25 @@ def test_persistent_hotspot_and_agreed_water():
     assert list(w["permanent"][0]) == [True, False, False, False]
     assert list(w["new"][0]) == [False, True, False, False]  # optical-only water in 2026 does not count
     assert list(w["lost"][0]) == [False, False, True, False]
+
+
+def test_green_access_ignores_small_patches_and_measures_distance():
+    from earthpulse.modules import green_access
+    green = np.zeros((20, 60), bool)
+    green[0:5, 0:10] = True      # 50 px patch
+    green[15, 55] = True         # too small to count
+    built = np.zeros_like(green)
+    built[2, 30] = built[2, 45] = built[15, 56] = True
+    patches, near, far = green_access(green, built, 10.0, 50, 300)
+    assert patches.sum() == 50 and near[2, 30] and far[2, 45] and far[15, 56]
+
+
+def test_paddy_cycles_needs_flood_then_growth():
+    from earthpulse.modules import paddy_cycles
+    days = np.arange(0, 360, 12)
+    series = np.full((days.size, 1, 3), -14.0, "float32")
+    for start in (2, 17):                       # two flood-then-growth seasons
+        series[start:start + 2, 0, 0] = -22
+        series[start + 2:start + 9, 0, 0] = -13
+    series[:, 0, 1] = -22                       # open water: stays low
+    assert paddy_cycles(series, days)[0].tolist() == [2, 0, 0]

@@ -17,6 +17,10 @@
   areas under pressure, not a parcel forecast.
 - Monitoring candidates are unverified. Harvest, drought or remaining cloud can trigger them.
 
+- Paddy candidates have no field reference; the mapped area changes several-fold with the radar thresholds.
+- Green-space access uses straight-line distance and counts private vegetation; it is not park access.
+- Coast change includes fishpond filling and draining and tide differences; it does not measure erosion or subsidence.
+
 ## Software
 - Single-worker, in-memory job queue: jobs are lost on restart. No accounts, tenant isolation, billing, retention
   schedule or audit log.

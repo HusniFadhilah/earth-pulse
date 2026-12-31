@@ -23,7 +23,7 @@ export default function Page() {
     ["Terrain Tiles on AWS (3D)", "Open data; attribution to Mapzen and source DEMs", "https://registry.opendata.aws/terrain-tiles/", "~30 m here"],
   ];
   const missing: [string, string][] = [
-    ["DeepLabV3+, pretrained SegFormer and foundation models", "DeepLabV3+, SegFormer pralatih, dan foundation model"],
+    ["Pretrained segmentation networks and foundation models", "Jaringan segmentasi pralatih dan foundation model"],
     ["Optical–radar fusion models and flood-event mapping", "Model fusi optik–radar dan pemetaan kejadian banjir"],
     ["Accounts, billing, multi-tenancy, shared annotations, e-mail alerts", "Akun, penagihan, multi-tenant, anotasi bersama, notifikasi e-mail"],
   ];

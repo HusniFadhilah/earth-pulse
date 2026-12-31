@@ -34,6 +34,9 @@
   blocks as the random forest and scored on the same test pixels.
 - **Transformer**: a compact SegFormer-style network (about 438,000 parameters) trained from scratch, with the same
   folds, test pixels and step count as the U-Net. It is not the published SegFormer and has no pretrained weights.
+- **DeepLab**: a compact DeepLabV3+-style network (dilated convolutions, atrous pyramid pooling, low-level skip,
+  about 614,000 parameters), trained from scratch on the same folds and test pixels. Not the published DeepLabV3+.
+- **Distribution shift**: population stability index per band against the 2021 composite, using its deciles.
 - **Annotation and accuracy**: stratified random sample points and hand-drawn polygons, both kept in the browser.
   Accuracy and area estimates follow Olofsson et al. (2014) from the labelled points.
 - **Simulation**: demand is a linear trend of built-up area; a random forest scores where new built-up appears; a

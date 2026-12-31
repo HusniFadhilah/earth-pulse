@@ -272,6 +272,51 @@ for s in m["sources"]: print("-", s["name"], "|", s["license"])'''],
 })
 
 import sys
+NB.update({
+    "18_radar_preprocessing": ["# Radar preprocessing\nSentinel-1 RTC gamma0 (already terrain corrected by the provider): median of one orbit track, linear power to decibels, then a VH threshold for open water. The threshold was tuned against WorldCover water, so this is not an independent check.", SETUP,
+        '''from earthpulse import radar
+from earthpulse.config import dry_season
+from earthpulse.ext_common import load_context
+ctx = load_context(); grid = ctx.grid
+R = json.loads((RUN / "ext/radar/radar.json").read_text())
+p = dry_season(2026)
+comp = radar.composite(ctx.aoi.bounds, p.start, p.end, grid, ctx.cache, tuple(R["orbit"]))
+print("scenes", len(comp["scenes"]), "orbit", comp["orbit"])''',
+        '''vh = radar.to_db(comp["vh"])
+water = radar.water_mask(vh, R["threshold_vh_db"]) & grid.mask
+fig, ax = plt.subplots(1, 3, figsize=(15, 4))
+ax[0].imshow(np.where(grid.mask, comp["vh"], np.nan), vmax=0.08, cmap="gray"); ax[0].set_title("VH, linear power")
+ax[1].imshow(np.where(grid.mask, vh, np.nan), vmin=-26, vmax=-6, cmap="gray"); ax[1].set_title("VH, dB")
+ax[2].imshow(np.where(grid.mask, water.astype(float), np.nan), cmap="Blues"); ax[2].set_title(f"water: VH < {R['threshold_vh_db']} dB")
+for a in ax: a.axis("off")
+plt.show()''',
+        '''import rasterio
+with rasterio.open(RUN / "ext/radar/rasters/s1_vh_db_2026.tif") as src:
+    stored = src.read(1, masked=True) * src.scales[0]
+both = grid.mask & np.isfinite(vh) & ~np.ma.getmaskarray(stored)
+print("largest difference to the stored GeoTIFF: %.4f dB" % float(np.max(np.abs(vh[both] - stored.data[both]))))
+print("median difference between neighbouring pixels (remaining speckle and texture), dB:", round(float(np.nanmedian(np.abs(np.diff(np.where(grid.mask, vh, np.nan), axis=1)))), 2))
+print("open water now %.0f ha, published %.0f ha (published figure counts pixels observed in all years)" % (water.sum() * grid.pixel_area_ha, R["periods"][-1]["water_ha"]))'''],
+    "19_data_acquisition": ["# Data acquisition\nWhich real scenes the sources return for the pilot, what one scene offers, and what has been cached. Public catalogues only; nothing is downloaded from restricted services.", SETUP,
+        '''from earthpulse import sources, stac
+from earthpulse.config import dry_season
+from earthpulse.grid import load_aoi
+aoi = load_aoi(json.loads((ROOT / "data/aoi/kota_semarang.geojson").read_text()))
+p = dry_season(2026)
+s2 = stac.dedupe(stac.search(aoi.bounds, p.start, p.end, 60))
+s1 = sources.search("sentinel-1-rtc", aoi.bounds, p.start, p.end)
+ls = sources.search("landsat-c2-l2", aoi.bounds, p.start, p.end, {"eo:cloud_cover": {"lt": 60}})
+for name, items in (("Sentinel-2 L2A", s2), ("Sentinel-1 RTC", s1), ("Landsat C2 L2", ls)):
+    print(f"{name:16s} {len(items):3d} scenes in {p.start} .. {p.end}")
+print(s2[0]["id"], sorted(s2[0]["assets"])[:12])''',
+        '''cache = ROOT / "data/cache"
+for d in sorted(cache.iterdir()):
+    size = sum(f.stat().st_size for f in d.rglob("*") if f.is_file()) if d.is_dir() else d.stat().st_size
+    print(f"{size / 1e6:9.0f} MB  {d.name}")''',
+        '''for s in json.loads((RUN / "manifest.json").read_text())["sources"]:
+    print("-", s["name"], "|", s["license"])'''],
+})
+
 for name, cells in NB.items():
     if sys.argv[1:] and not name.startswith(tuple(sys.argv[1:])):
         continue

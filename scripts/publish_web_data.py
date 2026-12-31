@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Copy a finished run into web/public so the static app can serve it without a backend."""
+import hashlib
+import json
 import shutil
 from pathlib import Path
 
@@ -23,3 +25,10 @@ ext = src / "ext"
 if ext.exists():
     shutil.copytree(ext, dst / "ext", ignore=shutil.ignore_patterns("s1_vh_db_*", "landsat_lst_*", "custom"))
     print("with extensions:", sum(p.stat().st_size for p in dst.rglob("*") if p.is_file()) / 1e6, "MB")
+
+# notebooks (with outputs), then a checksummed inventory of everything published
+shutil.copytree(ROOT / "notebooks", dst / "notebooks", ignore=shutil.ignore_patterns(".*", "__pycache__"))
+files = [dict(path=p.relative_to(dst).as_posix(), bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+         for p in sorted(dst.rglob("*")) if p.is_file()]
+(dst / "files.json").write_text(json.dumps(dict(files=files)))
+print(len(files), "files listed")

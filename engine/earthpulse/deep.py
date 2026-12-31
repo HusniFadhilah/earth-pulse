@@ -100,6 +100,40 @@ class MiniSegFormer(nn.Module):
         return self.head(self.fuse(torch.cat(features, 1)))
 
 
+def _conv(i, o, stride=1, dilation=1, kernel=3):
+    return nn.Sequential(
+        nn.Conv2d(i, o, kernel, stride=stride, padding=dilation * (kernel // 2), dilation=dilation, bias=False),
+        nn.BatchNorm2d(o), nn.ReLU(inplace=True))
+
+
+class MiniDeepLab(nn.Module):
+    """A compact DeepLabV3+-style network: dilated convolutions, atrous pyramid pooling, low-level skip.
+
+    Trained from scratch without a pretrained backbone; it is not the published DeepLabV3+.
+    """
+
+    def __init__(self, in_channels: int, n_classes: int, base: int = 32):
+        super().__init__()
+        self.low = nn.Sequential(_conv(in_channels, base), _conv(base, base))
+        self.down = nn.Sequential(_conv(base, base * 2, stride=2), _conv(base * 2, base * 2),
+                                  _conv(base * 2, base * 4, stride=2), _conv(base * 4, base * 4, dilation=2))
+        self.aspp = nn.ModuleList([_conv(base * 4, base * 2, kernel=1)]
+                                  + [_conv(base * 4, base * 2, dilation=d) for d in (2, 4, 6)])
+        self.pooled = nn.Sequential(nn.Conv2d(base * 4, base * 2, 1), nn.ReLU(inplace=True))
+        self.merge = _conv(base * 10, base * 2, kernel=1)
+        self.reduce = _conv(base, base // 2, kernel=1)
+        self.decode = nn.Sequential(_conv(base * 2 + base // 2, base * 2), _conv(base * 2, base))
+        self.head = nn.Conv2d(base, n_classes, 1)
+
+    def forward(self, x):
+        low = self.low(x)
+        deep = self.down(low)
+        context = self.pooled(deep.mean((2, 3), keepdim=True)).expand(-1, -1, *deep.shape[-2:])
+        y = self.merge(torch.cat([branch(deep) for branch in self.aspp] + [context], 1))
+        y = nn.functional.interpolate(y, size=x.shape[-2:], mode="bilinear", align_corners=False)
+        return self.head(self.decode(torch.cat([y, self.reduce(low)], 1)))
+
+
 def stack_channels(comp: dict) -> np.ndarray:
     """(C, H, W) float32 with NaN where there is no observation."""
     b = comp["bands"]

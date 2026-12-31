@@ -148,3 +148,17 @@ def test_transformer_keeps_resolution_and_class_count():
     model = MiniSegFormer(12, 6).eval()
     with torch.no_grad():
         assert model(torch.zeros(2, 12, 64, 64)).shape == (2, 6, 64, 64)
+
+
+def test_psi_is_zero_for_the_same_data_and_grows_with_shift():
+    from earthpulse.stage_shift import psi
+    x = np.random.default_rng(0).normal(size=5000)
+    assert psi(x, x) == pytest.approx(0, abs=1e-9)
+    assert psi(x, x + 1.0) > psi(x, x + 0.1) > 0
+
+
+def test_deeplab_keeps_resolution_and_class_count():
+    torch = pytest.importorskip("torch")
+    from earthpulse.deep import MiniDeepLab
+    out = MiniDeepLab(12, 6).eval()(torch.zeros(1, 12, 64, 64))
+    assert out.shape == (1, 6, 64, 64)

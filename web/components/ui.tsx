@@ -8,6 +8,7 @@ import { useApp, type Summary } from "@/lib/core";
 const NAV: [string, string, string][] = [
   ["/", "Overview", "Ringkasan"],
   ["/explorer/", "Earth Explorer", "Penjelajah"],
+  ["/through-time/", "Through Time", "Lintas Waktu"],
   ["/change/", "Change Pulse", "Perubahan"],
   ["/spectral/", "Spectral Lab", "Lab Spektral"],
   ["/sensors/", "Radar & Landsat", "Radar & Landsat"],
@@ -17,7 +18,8 @@ const NAV: [string, string, string][] = [
   ["/green/", "Green Space", "Ruang Hijau"],
   ["/agriculture/", "Agriculture", "Pertanian"],
   ["/coast/", "Coast", "Pesisir"],
-  ["/deep-learning/", "Deep Learning", "Deep Learning"],
+  ["/deep-learning/", "Earth Segment", "Segmentasi"],
+  ["/research/", "Research Lab", "Lab Riset"],
   ["/annotate/", "Annotate & Accuracy", "Anotasi & Akurasi"],
   ["/futures/", "Earth Futures", "Simulasi Masa Depan"],
   ["/watch/", "Pulse Watch", "Pemantauan"],
@@ -26,6 +28,8 @@ const NAV: [string, string, string][] = [
   ["/catalog/", "Satellite Catalog", "Katalog Satelit"],
   ["/analyze/", "Area & Analysis", "Area & Analisis"],
   ["/downloads/", "Reports & Data", "Laporan & Data"],
+  ["/datasets/", "Datasets", "Dataset"],
+  ["/projects/", "My Projects", "Proyek Saya"],
   ["/methodology/", "Methods & Licenses", "Metode & Lisensi"],
 ];
 

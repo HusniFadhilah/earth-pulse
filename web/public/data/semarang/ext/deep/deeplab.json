@@ -1,0 +1,225 @@
+{
+ "model": {
+  "name": "DeepLabV3+-style network",
+  "pretrained": false,
+  "parameters": 614246,
+  "channels": [
+   "blue",
+   "green",
+   "red",
+   "rededge1",
+   "nir",
+   "swir16",
+   "swir22",
+   "ndvi",
+   "mndwi",
+   "ndbi",
+   "ndvi_p10",
+   "ndvi_p90"
+  ],
+  "patch_px": 64,
+  "batch": 16,
+  "steps_per_fit": 900,
+  "learning_rate": 0.003,
+  "framework": "PyTorch 2.16.0+cpu",
+  "train_seconds_total": 1470
+ },
+ "validation": {
+  "reference": "ESA WorldCover 2021 pseudo-labels, NOT independent ground truth",
+  "design": "same 5 spatial folds and 60,000 test pixels as U-Net and random forest",
+  "deeplab": {
+   "overall_accuracy": 0.8641,
+   "balanced_accuracy": 0.7806,
+   "mean_iou": 0.6079,
+   "macro_f1": 0.722,
+   "per_class": {
+    "1": {
+     "precision_users": 0.8968,
+     "recall_producers": 0.943,
+     "f1_dice": 0.9193,
+     "iou": 0.8507,
+     "support": 3263
+    },
+    "2": {
+     "precision_users": 0.9165,
+     "recall_producers": 0.8468,
+     "f1_dice": 0.8803,
+     "iou": 0.7862,
+     "support": 26096
+    },
+    "3": {
+     "precision_users": 0.5457,
+     "recall_producers": 0.6654,
+     "f1_dice": 0.5996,
+     "iou": 0.4282,
+     "support": 4157
+    },
+    "4": {
+     "precision_users": 0.6538,
+     "recall_producers": 0.7803,
+     "f1_dice": 0.7115,
+     "iou": 0.5522,
+     "support": 2849
+    },
+    "5": {
+     "precision_users": 0.9203,
+     "recall_producers": 0.9211,
+     "f1_dice": 0.9207,
+     "iou": 0.8531,
+     "support": 23415
+    },
+    "6": {
+     "precision_users": 0.2101,
+     "recall_producers": 0.5273,
+     "f1_dice": 0.3005,
+     "iou": 0.1768,
+     "support": 220
+    }
+   },
+   "confusion_matrix": [
+    [
+     3077,
+     53,
+     83,
+     5,
+     19,
+     26
+    ],
+    [
+     172,
+     22099,
+     1509,
+     697,
+     1565,
+     54
+    ],
+    [
+     115,
+     707,
+     2766,
+     327,
+     195,
+     47
+    ],
+    [
+     9,
+     195,
+     327,
+     2223,
+     45,
+     50
+    ],
+    [
+     26,
+     1056,
+     368,
+     138,
+     21568,
+     259
+    ],
+    [
+     32,
+     2,
+     16,
+     10,
+     44,
+     116
+    ]
+   ],
+   "classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "unet_mean_iou": 0.597,
+  "unet_oa": 0.8585,
+  "rf_mean_iou": 0.5452,
+  "rf_oa": 0.8156
+ },
+ "periods": [
+  {
+   "label": "2019",
+   "deeplab_ha": {
+    "1": 2152.1,
+    "2": 8922.2,
+    "3": 2136.3,
+    "4": 9371.2,
+    "5": 15514.2,
+    "6": 549.9
+   },
+   "agreement_with_rf": 0.8187
+  },
+  {
+   "label": "2021",
+   "deeplab_ha": {
+    "1": 2180.4,
+    "2": 15365.5,
+    "3": 3360.4,
+    "4": 2167.6,
+    "5": 15190.2,
+    "6": 381.8
+   },
+   "agreement_with_rf": 0.8768
+  },
+  {
+   "label": "2024",
+   "deeplab_ha": {
+    "1": 2097.4,
+    "2": 13464.6,
+    "3": 3388.1,
+    "4": 3371.5,
+    "5": 15966.9,
+    "6": 357.6
+   },
+   "agreement_with_rf": 0.8576
+  },
+  {
+   "label": "2026",
+   "deeplab_ha": {
+    "1": 2007.4,
+    "2": 8565.4,
+    "3": 2885.9,
+    "4": 7294.4,
+    "5": 17435.3,
+    "6": 457.7
+   },
+   "agreement_with_rf": 0.8175
+  }
+ ],
+ "layers": {
+  "2019": {
+   "landcover": "deeplab_lc_2019.png"
+  },
+  "2021": {
+   "landcover": "deeplab_lc_2021.png"
+  },
+  "2024": {
+   "landcover": "deeplab_lc_2024.png"
+  },
+  "2026": {
+   "landcover": "deeplab_lc_2026.png"
+  }
+ },
+ "corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
+ ]
+}

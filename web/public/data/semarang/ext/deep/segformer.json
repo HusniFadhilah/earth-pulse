@@ -189,5 +189,37 @@
    },
    "agreement_with_rf": 0.8293
   }
+ ],
+ "layers": {
+  "2019": {
+   "landcover": "segformer_lc_2019.png"
+  },
+  "2021": {
+   "landcover": "segformer_lc_2021.png"
+  },
+  "2024": {
+   "landcover": "segformer_lc_2024.png"
+  },
+  "2026": {
+   "landcover": "segformer_lc_2026.png"
+  }
+ },
+ "corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
  ]
 }

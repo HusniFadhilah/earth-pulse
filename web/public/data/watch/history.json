@@ -14,5 +14,13 @@
   "comparable_pct": 99.9,
   "possible_construction_ha": 261.3,
   "vegetation_loss_ha": 14.5
+ },
+ {
+  "run_at": "2026-12-31T09:55:10Z",
+  "status": "ok",
+  "alert": true,
+  "comparable_pct": 99.9,
+  "possible_construction_ha": 261.3,
+  "vegetation_loss_ha": 14.5
  }
 ]

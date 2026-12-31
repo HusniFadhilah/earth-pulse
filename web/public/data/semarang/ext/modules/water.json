@@ -1,0 +1,200 @@
+{
+ "years": [
+  "2019",
+  "2021",
+  "2024",
+  "2026"
+ ],
+ "yearly": [
+  {
+   "label": "2019",
+   "optical_ha": 2081.1,
+   "radar_ha": 2245.8,
+   "both_ha": 1595.4
+  },
+  {
+   "label": "2021",
+   "optical_ha": 2144.1,
+   "radar_ha": 1653.3,
+   "both_ha": 1478.1
+  },
+  {
+   "label": "2024",
+   "optical_ha": 2078.3,
+   "radar_ha": 1452.0,
+   "both_ha": 1315.6
+  },
+  {
+   "label": "2026",
+   "optical_ha": 1966.5,
+   "radar_ha": 2088.6,
+   "both_ha": 1517.4
+  }
+ ],
+ "layers": {
+  "persistence": "water_persistence.png",
+  "change": "water_change.png"
+ },
+ "corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
+ ],
+ "districts": [
+  {
+   "name": "Tugu",
+   "permanent_ha": 582.5,
+   "intermittent_ha": 466.4,
+   "new_ha": 39.7,
+   "lost_ha": 51.1
+  },
+  {
+   "name": "Genuk",
+   "permanent_ha": 256.0,
+   "intermittent_ha": 177.8,
+   "new_ha": 12.4,
+   "lost_ha": 39.3
+  },
+  {
+   "name": "Semarang Barat",
+   "permanent_ha": 113.2,
+   "intermittent_ha": 63.1,
+   "new_ha": 1.9,
+   "lost_ha": 11.3
+  },
+  {
+   "name": "Semarang Utara",
+   "permanent_ha": 46.2,
+   "intermittent_ha": 56.2,
+   "new_ha": 15.8,
+   "lost_ha": 3.0
+  },
+  {
+   "name": "Gunungpati",
+   "permanent_ha": 35.9,
+   "intermittent_ha": 4.9,
+   "new_ha": 0.0,
+   "lost_ha": 0.1
+  },
+  {
+   "name": "Mijen",
+   "permanent_ha": 28.9,
+   "intermittent_ha": 11.7,
+   "new_ha": 1.1,
+   "lost_ha": 0.7
+  },
+  {
+   "name": "Gayamsari",
+   "permanent_ha": 5.4,
+   "intermittent_ha": 19.6,
+   "new_ha": 1.0,
+   "lost_ha": 9.2
+  },
+  {
+   "name": "Semarang Timur",
+   "permanent_ha": 4.3,
+   "intermittent_ha": 20.2,
+   "new_ha": 0.4,
+   "lost_ha": 9.1
+  },
+  {
+   "name": "Pedurungan",
+   "permanent_ha": 0.6,
+   "intermittent_ha": 5.4,
+   "new_ha": 0.6,
+   "lost_ha": 2.7
+  },
+  {
+   "name": "Tembalang",
+   "permanent_ha": 0.6,
+   "intermittent_ha": 3.3,
+   "new_ha": 0.0,
+   "lost_ha": 1.2
+  },
+  {
+   "name": "Semarang Selatan",
+   "permanent_ha": 0.1,
+   "intermittent_ha": 3.6,
+   "new_ha": 0.0,
+   "lost_ha": 0.5
+  },
+  {
+   "name": "Banyumanik",
+   "permanent_ha": 0.5,
+   "intermittent_ha": 0.6,
+   "new_ha": 0.0,
+   "lost_ha": 0.0
+  },
+  {
+   "name": "Semarang Tengah",
+   "permanent_ha": 0.0,
+   "intermittent_ha": 1.1,
+   "new_ha": 0.0,
+   "lost_ha": 0.1
+  },
+  {
+   "name": "Candisari",
+   "permanent_ha": 0.0,
+   "intermittent_ha": 0.0,
+   "new_ha": 0.0,
+   "lost_ha": 0.0
+  },
+  {
+   "name": "Gajahmungkur",
+   "permanent_ha": 0.0,
+   "intermittent_ha": 0.0,
+   "new_ha": 0.0,
+   "lost_ha": 0.0
+  },
+  {
+   "name": "Ngaliyan",
+   "permanent_ha": 0.0,
+   "intermittent_ha": 0.0,
+   "new_ha": 0.0,
+   "lost_ha": 0.0
+  }
+ ],
+ "permanent_ha": 1075.8,
+ "intermittent_ha": 835.5,
+ "new_ha": 73.2,
+ "lost_ha": 128.2,
+ "wet_season": {
+  "start": "2026-01-01",
+  "end": "2026-03-31",
+  "scenes": 12,
+  "water_ha": 1802.5,
+  "wet_only_water_ha": 86.4
+ },
+ "wet_only_layer": "s1_wet_only_water.png",
+ "wet_only_corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
+ ]
+}

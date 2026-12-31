@@ -1,0 +1,210 @@
+{
+ "years": [
+  "2019",
+  "2021",
+  "2024",
+  "2026"
+ ],
+ "gain_ha": 169.0,
+ "by_type": {
+  "infill": 7.9,
+  "edge": 103.7,
+  "outlying": 57.4
+ },
+ "sources_ha": {
+  "1": 0.5,
+  "2": 63.3,
+  "3": 25.4,
+  "4": 16.3,
+  "6": 63.4
+ },
+ "source_year": "2021",
+ "built_share": [
+  {
+   "label": "2019",
+   "pct": 38.8
+  },
+  {
+   "label": "2021",
+   "pct": 37.5
+  },
+  {
+   "label": "2024",
+   "pct": 39.5
+  },
+  {
+   "label": "2026",
+   "pct": 42.8
+  }
+ ],
+ "layer": "urban_expansion.png",
+ "corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
+ ],
+ "districts": [
+  {
+   "name": "Mijen",
+   "built_pct": 18.6,
+   "green_pct": 57.8,
+   "gain_ha": 31.2,
+   "infill_ha": 0.5,
+   "edge_ha": 16.2,
+   "outlying_ha": 14.5
+  },
+  {
+   "name": "Gunungpati",
+   "built_pct": 18.6,
+   "green_pct": 67.3,
+   "gain_ha": 27.1,
+   "infill_ha": 0.5,
+   "edge_ha": 18.1,
+   "outlying_ha": 8.5
+  },
+  {
+   "name": "Tembalang",
+   "built_pct": 47.1,
+   "green_pct": 27.9,
+   "gain_ha": 14.9,
+   "infill_ha": 0.2,
+   "edge_ha": 7.0,
+   "outlying_ha": 7.7
+  },
+  {
+   "name": "Banyumanik",
+   "built_pct": 50.9,
+   "green_pct": 39.1,
+   "gain_ha": 12.5,
+   "infill_ha": 0.6,
+   "edge_ha": 8.3,
+   "outlying_ha": 3.5
+  },
+  {
+   "name": "Genuk",
+   "built_pct": 52.3,
+   "green_pct": 21.5,
+   "gain_ha": 11.9,
+   "infill_ha": 1.6,
+   "edge_ha": 8.7,
+   "outlying_ha": 1.6
+  },
+  {
+   "name": "Tugu",
+   "built_pct": 19.5,
+   "green_pct": 17.4,
+   "gain_ha": 10.5,
+   "infill_ha": 1.2,
+   "edge_ha": 2.5,
+   "outlying_ha": 6.8
+  },
+  {
+   "name": "Semarang Utara",
+   "built_pct": 65.1,
+   "green_pct": 7.0,
+   "gain_ha": 8.8,
+   "infill_ha": 1.0,
+   "edge_ha": 7.4,
+   "outlying_ha": 0.4
+  },
+  {
+   "name": "Semarang Barat",
+   "built_pct": 60.3,
+   "green_pct": 18.6,
+   "gain_ha": 8.3,
+   "infill_ha": 0.5,
+   "edge_ha": 5.2,
+   "outlying_ha": 2.6
+  },
+  {
+   "name": "Ngaliyan",
+   "built_pct": 65.7,
+   "green_pct": 16.3,
+   "gain_ha": 7.8,
+   "infill_ha": 0.5,
+   "edge_ha": 4.5,
+   "outlying_ha": 2.8
+  },
+  {
+   "name": "Pedurungan",
+   "built_pct": 75.6,
+   "green_pct": 19.1,
+   "gain_ha": 6.6,
+   "infill_ha": 0.6,
+   "edge_ha": 5.6,
+   "outlying_ha": 0.4
+  },
+  {
+   "name": "Gajahmungkur",
+   "built_pct": 65.4,
+   "green_pct": 28.7,
+   "gain_ha": 2.5,
+   "infill_ha": 0.1,
+   "edge_ha": 2.1,
+   "outlying_ha": 0.3
+  },
+  {
+   "name": "Gayamsari",
+   "built_pct": 74.1,
+   "green_pct": 10.9,
+   "gain_ha": 2.4,
+   "infill_ha": 0.1,
+   "edge_ha": 1.5,
+   "outlying_ha": 0.8
+  },
+  {
+   "name": "Candisari",
+   "built_pct": 82.2,
+   "green_pct": 12.9,
+   "gain_ha": 0.9,
+   "infill_ha": 0.0,
+   "edge_ha": 0.9,
+   "outlying_ha": 0.0
+  },
+  {
+   "name": "Semarang Timur",
+   "built_pct": 79.7,
+   "green_pct": 8.7,
+   "gain_ha": 0.7,
+   "infill_ha": 0.0,
+   "edge_ha": 0.7,
+   "outlying_ha": 0.1
+  },
+  {
+   "name": "Semarang Selatan",
+   "built_pct": 88.0,
+   "green_pct": 7.5,
+   "gain_ha": 0.6,
+   "infill_ha": 0.1,
+   "edge_ha": 0.5,
+   "outlying_ha": 0.0
+  },
+  {
+   "name": "Semarang Tengah",
+   "built_pct": 90.8,
+   "green_pct": 2.7,
+   "gain_ha": 0.4,
+   "infill_ha": 0.1,
+   "edge_ha": 0.1,
+   "outlying_ha": 0.2
+  }
+ ],
+ "colors": {
+  "infill": "#3987e5",
+  "edge": "#c98500",
+  "outlying": "#d55181"
+ }
+}

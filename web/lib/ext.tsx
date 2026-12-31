@@ -32,3 +32,20 @@ export const download = (name: string, text: string, type: string) => {
   a.href = url; a.download = name; a.click();
   URL.revokeObjectURL(url);
 };
+
+export function Legend({ items }: { items: [string, string][] }) {
+  return (
+    <div className="mt-2 flex flex-wrap gap-3 text-xs">
+      {items.map(([color, label]) => <span key={label} className="flex items-center gap-1.5"><i className="inline-block h-3 w-3 rounded-sm" style={{ background: color }} />{label}</span>)}
+    </div>
+  );
+}
+
+export function CsvButton({ name, rows }: { name: string; rows: Record<string, unknown>[] }) {
+  const { t } = useApp();
+  return (
+    <button className="btn mt-3 !border-slate-400" onClick={() => download(name, [Object.keys(rows[0]).join(","), ...rows.map((r) => Object.values(r).join(","))].join("\n"), "text/csv")}>
+      {t("Download CSV", "Unduh CSV")}
+    </button>
+  );
+}

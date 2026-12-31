@@ -39,4 +39,10 @@
 - **Monitoring**: latest 90 days against the same window a year earlier at 20 m. A pixel is a candidate only when
   NDVI drops from above 0.5 to below 0.3 and stays low for the whole window.
 
+- **Heat**: Landsat surface temperature minus the city land median of the same period; a persistent hotspot is in
+  the hottest 10% in at least 4 of 5 periods. Tree-cover comparison uses land below 50 m to limit the effect of hills.
+- **Water**: counted only where optical and radar water agree; new or lost water needs both sensors on both dates.
+- **Urban growth**: the persistent built-up gain patches, typed by how much of their one-pixel ring was already built
+  (over half: infill; some: edge; none: outlying; Liu et al. 2010).
+
 `manifest.json` in every run records configuration, library versions, scene IDs and SHA-256 of outputs.

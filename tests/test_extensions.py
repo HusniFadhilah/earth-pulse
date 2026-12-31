@@ -82,3 +82,37 @@ def test_unet_learns_a_trivial_split():
     model = deep.train(x, y, 2, steps=40, batch=4, patch=32, log=lambda m: None)
     proba = deep.predict_proba(model, x, tile=64, margin=16)
     assert proba.shape == (2, 96, 96) and (proba.argmax(0) == y).mean() > 0.95
+
+
+def test_expansion_types_infill_edge_outlying():
+    from earthpulse import modules
+
+    old = np.zeros((20, 20), bool)
+    old[2:9, 2:9] = True
+    old[4, 4] = False
+    new = np.zeros_like(old)
+    new[4, 4] = True  # hole inside built-up
+    new[5, 9] = True  # touching the edge
+    new[16, 16] = True  # detached
+    out = modules.expansion_types(new, old)
+    assert (out[4, 4], out[5, 9], out[16, 16]) == (1, 2, 3)
+    assert out[~new].max() == 0
+
+
+def test_persistent_hotspot_and_agreed_water():
+    from earthpulse import modules
+
+    land = np.ones((1, 10), bool)
+    base = np.arange(10, dtype="float32")[None, :]
+    # the same pixel is hottest in every period even though the whole city is warmer later
+    anomaly, hot, persistent, common = modules.heat_stats({"a": base, "b": base + 5}, land, min_periods=2)
+    assert persistent.sum() == 1 and persistent[0, 9]
+    assert np.allclose(anomaly["a"], anomaly["b"])
+
+    obs = np.ones((1, 4), bool)
+    optical = {"2019": np.array([[1, 0, 1, 0]], bool), "2026": np.array([[1, 1, 0, 1]], bool)}
+    radar = {"2019": np.array([[1, 0, 1, 0]], bool), "2026": np.array([[1, 1, 0, 0]], bool)}
+    w = modules.water_classes(optical, radar, obs)
+    assert list(w["permanent"][0]) == [True, False, False, False]
+    assert list(w["new"][0]) == [False, True, False, False]  # optical-only water in 2026 does not count
+    assert list(w["lost"][0]) == [False, False, True, False]

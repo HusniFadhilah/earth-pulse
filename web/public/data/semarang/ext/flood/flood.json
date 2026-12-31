@@ -1,0 +1,640 @@
+{
+ "source": "Sentinel-1 RTC gamma0 VH (Microsoft Planetary Computer); Copernicus DEM GLO-30",
+ "rule": {
+  "water_db": -17.5,
+  "drop_db": 3.0,
+  "min_ha": 0.1,
+  "max_slope_pct": 8.0,
+  "reference": [
+   "2022-01-01",
+   "2022-12-20"
+  ],
+  "often_wet_share": 0.2
+ },
+ "references": {
+  "descending 76": {
+   "passes": 20,
+   "often_wet_ha": 3387.4
+  },
+  "ascending 127": {
+   "passes": 12,
+   "often_wet_ha": 2133.8
+  }
+ },
+ "events": [
+  {
+   "id": "2021-02",
+   "start": "2021-02-06",
+   "report": "https://www.viva.co.id/berita/nasional/1346157-banjir-kepung-kota-semarang",
+   "note": {
+    "en": "Heavy rain on 5-6 February; the first usable pass is five days later (the 9 February pass has no VH band).",
+    "id": "Hujan lebat 5-6 Februari; citra pertama yang bisa dipakai lima hari sesudahnya (lintasan 9 Februari tidak punya kanal VH)."
+   },
+   "baseline": {
+    "start": "2020-06-01",
+    "end": "2020-09-30"
+   },
+   "land_cover_year": "2021",
+   "passes": [
+    {
+     "date": "2021-02-11",
+     "time": "2021-02-12 05:17 WIB",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "scene_id": "S1A_IW_GRDH_1SDV_20210211T221723_20210211T221748_036548_044AD8_rtc",
+     "baseline_scenes": 7,
+     "observed_ha": 38665.4,
+     "candidate_ha": 34.5,
+     "layer": "flood_2021-02-11.png",
+     "background_ha": [
+      17.6,
+      33.7
+     ],
+     "above_background": true
+    },
+    {
+     "date": "2021-02-15",
+     "time": "2021-02-15 17:58 WIB",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "scene_id": "S1A_IW_GRDH_1SDV_20210215T105836_20210215T105905_036599_044CC0_rtc",
+     "baseline_scenes": 10,
+     "observed_ha": 38665.4,
+     "candidate_ha": 30.5,
+     "layer": "flood_2021-02-15.png",
+     "background_ha": [
+      30.8,
+      55.5
+     ],
+     "above_background": false
+    }
+   ],
+   "controls": [
+    {
+     "date": "2020-10-02",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "candidate_ha": 17.6
+    },
+    {
+     "date": "2020-10-06",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 30.8
+    },
+    {
+     "date": "2020-10-14",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "candidate_ha": 22.5
+    },
+    {
+     "date": "2020-10-18",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 55.5
+    },
+    {
+     "date": "2020-10-26",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "candidate_ha": 33.7
+    },
+    {
+     "date": "2020-10-30",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 47.5
+    }
+   ],
+   "union_ha": 58.0,
+   "detectable": true,
+   "by_class": {
+    "2": 0.5,
+    "3": 14.5,
+    "4": 33.6,
+    "5": 4.2,
+    "6": 5.2
+   },
+   "districts": [
+    {
+     "name": "Tugu",
+     "candidate_ha": 21.5,
+     "share_pct": 0.77
+    },
+    {
+     "name": "Mijen",
+     "candidate_ha": 12.1,
+     "share_pct": 0.21
+    },
+    {
+     "name": "Genuk",
+     "candidate_ha": 6.4,
+     "share_pct": 0.23
+    },
+    {
+     "name": "Semarang Barat",
+     "candidate_ha": 3.3,
+     "share_pct": 0.14
+    },
+    {
+     "name": "Pedurungan",
+     "candidate_ha": 3.2,
+     "share_pct": 0.14
+    },
+    {
+     "name": "Gunungpati",
+     "candidate_ha": 2.1,
+     "share_pct": 0.04
+    },
+    {
+     "name": "Tembalang",
+     "candidate_ha": 1.8,
+     "share_pct": 0.04
+    },
+    {
+     "name": "Gayamsari",
+     "candidate_ha": 1.1,
+     "share_pct": 0.17
+    },
+    {
+     "name": "Semarang Timur",
+     "candidate_ha": 0.9,
+     "share_pct": 0.16
+    },
+    {
+     "name": "Semarang Utara",
+     "candidate_ha": 0.7,
+     "share_pct": 0.06
+    },
+    {
+     "name": "Banyumanik",
+     "candidate_ha": 0.4,
+     "share_pct": 0.01
+    },
+    {
+     "name": "Candisari",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Gajahmungkur",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Ngaliyan",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Semarang Selatan",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Semarang Tengah",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    }
+   ],
+   "layer": "flood_union_2021-02.png"
+  },
+  {
+   "id": "2024-03",
+   "start": "2024-03-13",
+   "report": "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/03/16/flooding-inundates-central-javas-capital",
+   "note": {
+    "en": "Flooding reported 13-15 March; the first pass is the morning of 16 March local time.",
+    "id": "Banjir diberitakan 13-15 Maret; citra pertama pagi 16 Maret waktu setempat."
+   },
+   "baseline": {
+    "start": "2023-06-01",
+    "end": "2023-09-30"
+   },
+   "land_cover_year": "2024",
+   "passes": [
+    {
+     "date": "2024-03-15",
+     "time": "2024-03-16 05:17 WIB",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "scene_id": "S1A_IW_GRDH_1SDV_20240315T221739_20240315T221804_052998_066A91_rtc",
+     "baseline_scenes": 7,
+     "observed_ha": 38665.4,
+     "candidate_ha": 32.7,
+     "layer": "flood_2024-03-15.png",
+     "background_ha": [
+      104.2,
+      111.8
+     ],
+     "above_background": false
+    },
+    {
+     "date": "2024-03-19",
+     "time": "2024-03-19 17:59 WIB",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "scene_id": "S1A_IW_GRDH_1SDV_20240319T105853_20240319T105921_053049_066C9A_rtc",
+     "baseline_scenes": 9,
+     "observed_ha": 38665.4,
+     "candidate_ha": 22.0,
+     "layer": "flood_2024-03-19.png",
+     "background_ha": [
+      55.5,
+      95.5
+     ],
+     "above_background": false
+    }
+   ],
+   "controls": [
+    {
+     "date": "2023-10-03",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 55.5
+    },
+    {
+     "date": "2023-10-11",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "candidate_ha": 104.2
+    },
+    {
+     "date": "2023-10-15",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 95.5
+    },
+    {
+     "date": "2023-10-23",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "candidate_ha": 111.8
+    }
+   ],
+   "union_ha": 51.1,
+   "detectable": false,
+   "by_class": {
+    "2": 0.8,
+    "3": 7.0,
+    "4": 28.8,
+    "5": 5.5,
+    "6": 9.0
+   },
+   "districts": [
+    {
+     "name": "Tugu",
+     "candidate_ha": 14.4,
+     "share_pct": 0.52
+    },
+    {
+     "name": "Semarang Barat",
+     "candidate_ha": 10.1,
+     "share_pct": 0.42
+    },
+    {
+     "name": "Mijen",
+     "candidate_ha": 8.0,
+     "share_pct": 0.14
+    },
+    {
+     "name": "Genuk",
+     "candidate_ha": 5.2,
+     "share_pct": 0.19
+    },
+    {
+     "name": "Semarang Utara",
+     "candidate_ha": 3.0,
+     "share_pct": 0.25
+    },
+    {
+     "name": "Gunungpati",
+     "candidate_ha": 2.4,
+     "share_pct": 0.04
+    },
+    {
+     "name": "Semarang Timur",
+     "candidate_ha": 2.4,
+     "share_pct": 0.43
+    },
+    {
+     "name": "Pedurungan",
+     "candidate_ha": 1.8,
+     "share_pct": 0.08
+    },
+    {
+     "name": "Tembalang",
+     "candidate_ha": 1.2,
+     "share_pct": 0.03
+    },
+    {
+     "name": "Ngaliyan",
+     "candidate_ha": 0.4,
+     "share_pct": 0.07
+    },
+    {
+     "name": "Gayamsari",
+     "candidate_ha": 0.3,
+     "share_pct": 0.05
+    },
+    {
+     "name": "Banyumanik",
+     "candidate_ha": 0.2,
+     "share_pct": 0.01
+    },
+    {
+     "name": "Candisari",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Gajahmungkur",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Semarang Selatan",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Semarang Tengah",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    }
+   ],
+   "layer": "flood_union_2024-03.png"
+  },
+  {
+   "id": "2025-10",
+   "start": "2025-10-21",
+   "report": "https://www.thejakartapost.com/indonesia/2025/10/28/authorities-to-conduct-weather-modification-after-7-days-of-flooding-in-semarang-demak",
+   "note": {
+    "en": "Two-week flood from 21 October, worst around Kaligawe and Genuk.",
+    "id": "Banjir sekitar dua pekan sejak 21 Oktober, terparah di Kaligawe dan Genuk."
+   },
+   "baseline": {
+    "start": "2025-06-01",
+    "end": "2025-08-31"
+   },
+   "land_cover_year": "2024",
+   "passes": [
+    {
+     "date": "2025-10-22",
+     "time": "2025-10-22 17:57 WIB",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "scene_id": "S1C_IW_GRDH_1SDV_20251022T105717_20251022T105758_004673_0093CC_rtc",
+     "baseline_scenes": 11,
+     "observed_ha": 38665.4,
+     "candidate_ha": 61.4,
+     "layer": "flood_2025-10-22.png",
+     "background_ha": [
+      32.4,
+      105.6
+     ],
+     "above_background": false
+    },
+    {
+     "date": "2025-10-24",
+     "time": "2025-10-25 05:17 WIB",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "scene_id": "S1A_IW_GRDH_1SDV_20251024T221730_20251024T221755_061573_07B0BB_rtc",
+     "baseline_scenes": 5,
+     "observed_ha": 38665.4,
+     "candidate_ha": 24.1,
+     "layer": "flood_2025-10-24.png",
+     "background_ha": [
+      44.4,
+      44.4
+     ],
+     "above_background": false
+    },
+    {
+     "date": "2025-10-28",
+     "time": "2025-10-28 17:58 WIB",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "scene_id": "S1A_IW_GRDH_1SDV_20251028T105843_20251028T105912_061624_07B2CF_rtc",
+     "baseline_scenes": 11,
+     "observed_ha": 38665.4,
+     "candidate_ha": 40.5,
+     "layer": "flood_2025-10-28.png",
+     "background_ha": [
+      32.4,
+      105.6
+     ],
+     "above_background": false
+    },
+    {
+     "date": "2025-11-03",
+     "time": "2025-11-03 17:57 WIB",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "scene_id": "S1C_IW_GRDH_1SDV_20251103T105717_20251103T105758_004848_009950_rtc",
+     "baseline_scenes": 11,
+     "observed_ha": 38665.4,
+     "candidate_ha": 84.9,
+     "layer": "flood_2025-11-03.png",
+     "background_ha": [
+      32.4,
+      105.6
+     ],
+     "above_background": false
+    }
+   ],
+   "controls": [
+    {
+     "date": "2025-09-16",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 52.2
+    },
+    {
+     "date": "2025-09-22",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 32.4
+    },
+    {
+     "date": "2025-09-28",
+     "orbit": [
+      "ascending",
+      127
+     ],
+     "candidate_ha": 105.6
+    },
+    {
+     "date": "2025-09-30",
+     "orbit": [
+      "descending",
+      76
+     ],
+     "candidate_ha": 44.4
+    }
+   ],
+   "union_ha": 147.3,
+   "detectable": false,
+   "by_class": {
+    "2": 7.1,
+    "3": 25.8,
+    "4": 101.4,
+    "5": 9.8,
+    "6": 3.2
+   },
+   "districts": [
+    {
+     "name": "Tugu",
+     "candidate_ha": 41.1,
+     "share_pct": 1.47
+    },
+    {
+     "name": "Mijen",
+     "candidate_ha": 27.9,
+     "share_pct": 0.49
+    },
+    {
+     "name": "Genuk",
+     "candidate_ha": 22.2,
+     "share_pct": 0.8
+    },
+    {
+     "name": "Semarang Barat",
+     "candidate_ha": 19.4,
+     "share_pct": 0.8
+    },
+    {
+     "name": "Tembalang",
+     "candidate_ha": 9.1,
+     "share_pct": 0.22
+    },
+    {
+     "name": "Semarang Utara",
+     "candidate_ha": 4.8,
+     "share_pct": 0.4
+    },
+    {
+     "name": "Gunungpati",
+     "candidate_ha": 4.2,
+     "share_pct": 0.07
+    },
+    {
+     "name": "Pedurungan",
+     "candidate_ha": 2.8,
+     "share_pct": 0.13
+    },
+    {
+     "name": "Gayamsari",
+     "candidate_ha": 1.1,
+     "share_pct": 0.17
+    },
+    {
+     "name": "Banyumanik",
+     "candidate_ha": 0.7,
+     "share_pct": 0.02
+    },
+    {
+     "name": "Semarang Timur",
+     "candidate_ha": 0.3,
+     "share_pct": 0.05
+    },
+    {
+     "name": "Ngaliyan",
+     "candidate_ha": 0.2,
+     "share_pct": 0.05
+    },
+    {
+     "name": "Candisari",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Gajahmungkur",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Semarang Selatan",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    },
+    {
+     "name": "Semarang Tengah",
+     "candidate_ha": 0.0,
+     "share_pct": 0.0
+    }
+   ],
+   "layer": "flood_union_2025-10.png"
+  }
+ ],
+ "corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
+ ],
+ "excluded": [
+  {
+   "event": "2023-01",
+   "reason": "first same-area pass is a week after the reported peak"
+  },
+  {
+   "event": "2021-02-09 pass",
+   "reason": "single polarisation (VV only)"
+  }
+ ]
+}

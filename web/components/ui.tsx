@@ -15,6 +15,7 @@ const NAV: [string, string, string][] = [
   ["/urban/", "Urban Growth", "Perkotaan"],
   ["/heat/", "Heat", "Panas"],
   ["/water/", "Water", "Air"],
+  ["/flood/", "Flood", "Banjir"],
   ["/green/", "Green Space", "Ruang Hijau"],
   ["/agriculture/", "Agriculture", "Pertanian"],
   ["/coast/", "Coast", "Pesisir"],

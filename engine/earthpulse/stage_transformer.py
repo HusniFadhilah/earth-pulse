@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import json
 import time
+from functools import partial
 
 import numpy as np
 import torch
 from sklearn.model_selection import GroupKFold
 
-from . import deep
+from . import deep, prithvi
 from .classify import features, pseudo_labels
 from .composite import composite
 from .config import CLASSES, dry_season
@@ -19,7 +20,12 @@ from .stage_deep import STEPS, spatial_setup
 
 MODELS = dict(
     transformer=dict(file="segformer", factory=deep.MiniSegFormer, lr=2e-3, name="SegFormer-style transformer"),
-    deeplab=dict(file="deeplab", factory=deep.MiniDeepLab, lr=3e-3, name="DeepLabV3+-style network"))
+    deeplab=dict(file="deeplab", factory=deep.MiniDeepLab, lr=3e-3, name="DeepLabV3+-style network"),
+    prithvi=dict(file="prithvi", factory=prithvi.PrithviSeg, lr=3e-3, pretrained=True,
+                 normalisation=prithvi.normalisation, name="Prithvi-EO 2.0 tiny (fine-tuned)"),
+    # same architecture without the pretrained weights: shows what pretraining itself adds
+    prithvi_scratch=dict(file="prithvi_scratch", factory=partial(prithvi.PrithviSeg, weights=None), lr=3e-3,
+                         normalisation=prithvi.normalisation, name="Same network, random initialisation"))
 TILE, MARGIN = 64, 8        # infer at the training patch size so attention sees the same context
 
 
@@ -57,12 +63,13 @@ def run(log=print, key: str = "transformer") -> dict:
     y, blocks, pool, pool_rc, present, target, vblocks = spatial_setup(ctx, comp, labels)
 
     raw = deep.stack_channels(comp)
+    normalisation = spec.get("normalisation", deep.normalisation)
     oof = np.zeros(len(pool), "uint8")
     t0 = time.time()
     for k, (_, te) in enumerate(GroupKFold(cfg.n_folds).split(pool, groups=vblocks[pool])):
         held = np.unique(vblocks[pool[te]])
         train_target = np.where(np.isin(blocks, held), deep.IGNORE, target).astype("uint8")
-        mean, std = deep.normalisation(raw, train_target != deep.IGNORE)
+        mean, std = normalisation(raw, train_target != deep.IGNORE)
         x = deep.normalise(raw, mean, std)
         model = deep.train(x, train_target, len(present), STEPS, seed=cfg.seed + k, log=log,
                            factory=spec["factory"], lr=spec["lr"])
@@ -72,7 +79,7 @@ def run(log=print, key: str = "transformer") -> dict:
     report = classification_report(y[pool], oof, present)
     log(f"  {key} spatial CV: OA {report['overall_accuracy']:.3f} mIoU {report['mean_iou']:.3f}")
 
-    mean, std = deep.normalisation(raw, target != deep.IGNORE)
+    mean, std = normalisation(raw, target != deep.IGNORE)
     model = deep.train(deep.normalise(raw, mean, std), target, len(present), STEPS, seed=cfg.seed, log=log,
                        factory=spec["factory"], lr=spec["lr"])
     torch.save(dict(state=model.state_dict(), classes=present.tolist(), channels=deep.CHANNELS,
@@ -88,7 +95,7 @@ def run(log=print, key: str = "transformer") -> dict:
     previous = json.loads((out / "deep.json").read_text())["validation"]
     layers, corners = web_layers(key, maps, grid, out)
     result = dict(
-        model=dict(name=spec["name"], pretrained=False,
+        model=dict(name=spec["name"], pretrained=spec.get("pretrained", False),
                    parameters=int(sum(p.numel() for p in model.parameters())), channels=deep.CHANNELS,
                    patch_px=TILE, batch=16, steps_per_fit=STEPS, learning_rate=spec["lr"],
                    framework=f"PyTorch {torch.__version__}", train_seconds_total=round(time.time() - t0)),

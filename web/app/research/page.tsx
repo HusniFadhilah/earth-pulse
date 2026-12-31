@@ -9,6 +9,8 @@ function Lab({ s }: { s: Summary }) {
   const { data: deep, missing } = useExt<any>("deep/deep.json");
   const { data: tf } = useExt<any>("deep/segformer.json");
   const { data: dl } = useExt<any>("deep/deeplab.json");
+  const { data: pr } = useExt<any>("deep/prithvi.json");
+  const { data: sc } = useExt<any>("deep/prithvi_scratch.json");
   const { data: shift } = useExt<any>("research/shift.json");
   const { data: files } = useExt<any>("../files.json");
   return (
@@ -21,6 +23,8 @@ function Lab({ s }: { s: Summary }) {
         ["U-Net", deep.validation.unet, deep.model.parameters, "unet_semarang.pt"],
         ...(tf ? [["Transformer", tf.validation.transformer, tf.model.parameters, "segformer_semarang.pt"] as [string, any, number, string]] : []),
         ...(dl ? [["DeepLab", dl.validation.deeplab, dl.model.parameters, "deeplab_semarang.pt"] as [string, any, number, string]] : []),
+        ...(pr ? [[t("Prithvi, pretrained", "Prithvi, pralatih"), pr.validation.prithvi, pr.model.parameters, "prithvi_semarang.pt"] as [string, any, number, string]] : []),
+        ...(sc ? [[t("Prithvi, random start", "Prithvi, dari acak"), sc.validation.prithvi_scratch, sc.model.parameters, null] as [string, any, number, null]] : []),
       ];
       const best = Math.max(...runs.map((r) => r[1].mean_iou));
       const notebooks = (files?.files ?? []).filter((f: any) => f.path.startsWith("notebooks/"));

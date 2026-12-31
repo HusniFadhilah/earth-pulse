@@ -25,6 +25,16 @@
 
 ## Extensions (Semarang pilot)
 
+**Foundation model.** The Prithvi-EO 2.0 tiny encoder (re-implemented in `prithvi.py`; outputs checked identical to
+the published code) reads six reflectance bands upsampled 2x; its features are fused with a small full-resolution
+branch over all 12 input channels. Encoder learning rate is one third of the rest. The control run uses the same
+network with random initialisation. Folds, test pixels and steps match the other networks.
+
+**Flood candidates.** VH below the open-water threshold, at least 3 dB darker than the same-orbit dry-season median,
+slope at most 8%, patches of at least 0.1 ha, excluding permanent water and land that looked like water on at least
+20% of 2022 passes. The same rule on non-event periods gives the background level.
+
+
 - **Sentinel-1**: radiometrically terrain-corrected gamma0 (Planetary Computer), one orbit track for all years,
   median of up to 12 dry-season scenes in linear power. Radar water = VH below a threshold calibrated once against
   WorldCover water on 2021.

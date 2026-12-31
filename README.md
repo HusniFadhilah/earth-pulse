@@ -38,6 +38,20 @@ melewati ambang. Repo privat memakai kuota menit GitHub Actions.
 
 Pengembangan frontend: `cd web && NEXT_PUBLIC_API_URL=http://localhost:8000 npm run dev`.
 
+## Model foundation, banjir, dan peringatan email
+
+```bash
+python -c "import sys;sys.path.insert(0,'engine');from earthpulse import prithvi;prithvi.download()"  # 129 MB, checksum dicek
+python scripts/run_extensions.py prithvi prithvi_scratch flood
+```
+
+Peta banjir adalah kandidat dan tidak andal (lihat docs/LIMITATIONS.md).
+
+**Peringatan email.** Saat ambang Pulse Watch terlampaui, issue "Pulse Watch alert" menandai pemilik repo, sehingga
+GitHub mengirim email sesuai pengaturan notifikasi akun. Uji: Actions > Pulse Watch > Run workflow, centang
+`test_email`. Untuk email langsung (opsional), isi sendiri secrets di Settings > Secrets and variables > Actions:
+`SMTP_HOST`, `SMTP_PORT` (465 atau 587), `SMTP_USER`, `SMTP_PASSWORD`, `ALERT_EMAIL_TO`.
+
 ## Konfigurasi API (variabel lingkungan)
 
 | Variabel | Fungsi | Default |

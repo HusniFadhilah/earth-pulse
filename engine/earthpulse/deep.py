@@ -168,8 +168,10 @@ def train(x: np.ndarray, target: np.ndarray, n_classes: int, steps: int = 900, b
     weight = torch.tensor(weight / weight.mean(), dtype=torch.float32)
     present = [k for k in range(n_classes) if len(pools[k])]
     model = factory(x.shape[0], n_classes)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr * 0.75, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps)
+    # a model may ask for a lower rate on a pretrained part
+    groups = model.param_groups(lr) if hasattr(model, "param_groups") else [dict(params=list(model.parameters()), lr=lr)]
+    opt = torch.optim.AdamW(groups, lr=lr * 0.75, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, [g["lr"] for g in groups], total_steps=steps)
     loss_fn = nn.CrossEntropyLoss(weight=weight, ignore_index=IGNORE)
     model.train()
     running = 0.0

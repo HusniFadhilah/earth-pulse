@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "23 3 5,20 * *"   # twice a month, 10:23 WIB
   workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Send a test alert, clearly marked as a test"
+        type: boolean
+        default: false
   push:
     paths: [".github/workflows/pulse-watch.yml"]
 
@@ -35,15 +40,33 @@ jobs:
           git commit -m "Pulse Watch: $(date -u +%F)" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+      # GitHub emails the repository owner because the issue mentions and is assigned to them
       - name: Open or update alert issue
-        if: steps.watch.outputs.alert == 'true'
+        if: steps.watch.outputs.alert == 'true' || inputs.test_email == true
         env:
           GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
           SUMMARY: ${{ steps.watch.outputs.summary }}
+          IS_TEST: ${{ inputs.test_email }}
         run: |
+          if [ "$IS_TEST" = "true" ]; then SUMMARY="TEST, not an alert. Latest reading: $SUMMARY"; fi
+          body="@$OWNER $SUMMARY"
           number=$(gh issue list --state open --search 'in:title "Pulse Watch alert"' --json number --jq '.[0].number')
           if [ -n "$number" ]; then
-            gh issue comment "$number" --body "$SUMMARY"
+            gh issue edit "$number" --add-assignee "$OWNER" || true
+            gh issue comment "$number" --body "$body"
           else
-            gh issue create --title "Pulse Watch alert" --body "$SUMMARY"
+            gh issue create --title "Pulse Watch alert" --body "$body" --assignee "$OWNER"
           fi
+      # Optional: a direct email, only when the SMTP secrets exist in the repository settings
+      - name: Send alert email
+        if: steps.watch.outputs.alert == 'true' || inputs.test_email == true
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SUMMARY: ${{ steps.watch.outputs.summary }}
+          IS_TEST: ${{ inputs.test_email }}
+        run: python scripts/send_alert_email.py

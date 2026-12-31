@@ -18,9 +18,15 @@ Agriculture and Coast modules with district tables · Earth Through Time (Landsa
 (areas and polygons kept in the browser, with backup and import).
 These cover the pilot city only; they are not yet available for user-defined areas in the web app.
 
+## Added: foundation model, flood candidates, e-mail alerts
+Prithvi-EO 2.0 tiny fine-tuned and compared with the same network started at random (Earth Segment, Research Lab) ·
+radar flood candidates for three reported floods with a background test (Flood page; **not reliable**, see
+LIMITATIONS) · Pulse Watch alerts by e-mail through GitHub issue notifications, with optional direct SMTP (delivery
+depends on the owner's notification settings and has not been confirmed).
+
 ## Not built
-Pretrained DeepLabV3+ or SegFormer, foundation and zero-shot models · learned optical-radar fusion and flood-event
-mapping · super-resolution · shared (server-side) annotation projects and accounts for saved projects · e-mail/push
+Pretrained DeepLabV3+ or SegFormer, zero-shot models · learned optical-radar fusion · reliable flood mapping (the
+radar rule was built and tested, but did not separate reported floods from ordinary dates) · super-resolution · shared (server-side) annotation projects and accounts for saved projects · push
 alerts · automatic experiment tracking (the Research Laboratory lists recorded runs) · PostGIS, Celery, object
 storage · accounts, plans, billing, tenant isolation (so the Pricing and Account and Billing routes do not exist) ·
 Google Earth Engine adapter · CesiumJS globe.

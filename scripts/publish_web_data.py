@@ -26,7 +26,8 @@ print(sum(p.stat().st_size for p in dst.rglob("*") if p.is_file()) / 1e6, "MB")
 # extension results (radar, Landsat, U-Net, scenarios, reference sample)
 ext = src / "ext"
 if ext.exists():
-    shutil.copytree(ext, dst / "ext", ignore=shutil.ignore_patterns("s1_vh_db_*", "landsat_lst_*", "custom"))
+    shutil.copytree(ext, dst / "ext", ignore=shutil.ignore_patterns("s1_vh_db_*", "landsat_lst_*", "custom",
+                                                                    "prithvi_scratch_*"))
     print("with extensions:", sum(p.stat().st_size for p in dst.rglob("*") if p.is_file()) / 1e6, "MB")
 
 # notebooks (with outputs), then a checksummed inventory of everything published

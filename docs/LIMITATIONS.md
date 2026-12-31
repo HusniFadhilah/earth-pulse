@@ -21,6 +21,13 @@
 - Green-space access uses straight-line distance and counts private vegetation; it is not park access.
 - Coast change includes fishpond filling and draining and tide differences; it does not measure erosion or subsidence.
 
+- **Flood mapping does not work well enough here.** The radar rule was run on images around three reported floods and
+  on ordinary dates. Flood images did not clearly exceed the ordinary-date range. Water between buildings often
+  raises rather than lowers backscatter, fish ponds and rice fields vary on their own, and passes are days apart.
+  There is no ground truth. The candidate layers must not be used to decide where it flooded.
+- **Foundation model.** Prithvi-EO 2.0 was pretrained on 30 m HLS imagery; here it reads upsampled 10 m Sentinel-2
+  with one token per 80 m, one training run per setting, scored against WorldCover pseudo-labels.
+
 ## Software
 - Single-worker, in-memory job queue: jobs are lost on restart. No accounts, tenant isolation, billing, retention
   schedule or audit log.

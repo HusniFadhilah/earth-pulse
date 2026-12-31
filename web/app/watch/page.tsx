@@ -27,6 +27,9 @@ function Watch({ s }: { s: Summary }) {
       </p>
       <div className="mt-3"><MapView bounds={s.meta.bounds} image={d.layer ? { url: `/data/watch/${d.layer}?v=${d.run_at}`, corners: d.corners } : null} /></div>
       <p className="mt-2 text-xs text-white/60"><span style={{ color: "#f97316" }}>■</span> {t("cleared or newly built (candidate)", "jadi terbuka atau terbangun (kandidat)")} <span style={{ color: "#fbbf24" }}>■</span> {t("vegetation loss", "vegetasi hilang")}</p>
+      <div className="panel mt-3 text-sm">
+        <b>{t("E-mail alerts", "Peringatan email")}</b>: {t("when the threshold is crossed, a GitHub issue mentions the repository owner, and GitHub e-mails them according to their notification settings.", "saat ambang terlampaui, sebuah issue GitHub menandai pemilik repositori, lalu GitHub mengirim email sesuai pengaturan notifikasinya.")}
+      </div>
       <div className="sheet mt-4">
         <h2 className="mb-2 font-bold">{t("History", "Riwayat")}</h2>
         <table className="data"><thead><tr><th>{t("Run", "Dijalankan")}</th><th>{t("Vegetation loss ha", "Vegetasi hilang ha")}</th><th>{t("Cleared/built ha", "Terbuka/terbangun ha")}</th><th>{t("Alert", "Peringatan")}</th></tr></thead>

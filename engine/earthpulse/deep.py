@@ -34,6 +34,72 @@ class UNet(nn.Module):
         return self.head(self.d1(torch.cat([self.u1(b), a], 1)))
 
 
+class _Attention(nn.Module):
+    """Self-attention with spatially reduced keys and values (SegFormer's efficient attention)."""
+
+    def __init__(self, dim: int, heads: int, reduction: int):
+        super().__init__()
+        self.reduce = nn.Conv2d(dim, dim, reduction, stride=reduction) if reduction > 1 else nn.Identity()
+        self.norm_kv = nn.LayerNorm(dim)
+        self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+
+    def forward(self, tokens, h, w):
+        n, _, c = tokens.shape
+        kv = self.reduce(tokens.transpose(1, 2).reshape(n, c, h, w)).flatten(2).transpose(1, 2)
+        kv = self.norm_kv(kv)
+        return self.attn(tokens, kv, kv, need_weights=False)[0]
+
+
+class _Layer(nn.Module):
+    def __init__(self, dim: int, heads: int, reduction: int):
+        super().__init__()
+        self.n1, self.n2 = nn.LayerNorm(dim), nn.LayerNorm(dim)
+        self.attn = _Attention(dim, heads, reduction)
+        self.up, self.down = nn.Linear(dim, dim * 4), nn.Linear(dim * 4, dim)
+        self.dw = nn.Conv2d(dim * 4, dim * 4, 3, padding=1, groups=dim * 4)   # Mix-FFN position cue
+
+    def forward(self, tokens, h, w):
+        tokens = tokens + self.attn(self.n1(tokens), h, w)
+        y = self.up(self.n2(tokens))
+        y = self.dw(y.transpose(1, 2).reshape(len(y), -1, h, w)).flatten(2).transpose(1, 2)
+        return tokens + self.down(nn.functional.gelu(y))
+
+
+class MiniSegFormer(nn.Module):
+    """A compact SegFormer-style network: three attention stages and an all-MLP decoder.
+
+    Trained from scratch; it is not the published SegFormer-B0 and has no pretrained weights.
+    """
+
+    def __init__(self, in_channels: int, n_classes: int, dims=(32, 64, 128), decoder: int = 64):
+        super().__init__()
+        self.embed, self.layers, self.norms = nn.ModuleList(), nn.ModuleList(), nn.ModuleList()
+        previous = in_channels
+        for dim, heads, reduction in zip(dims, (1, 2, 4), (4, 2, 1)):
+            self.embed.append(nn.Conv2d(previous, dim, 3, stride=2, padding=1))
+            self.layers.append(nn.ModuleList([_Layer(dim, heads, reduction)]))
+            self.norms.append(nn.LayerNorm(dim))
+            previous = dim
+        self.project = nn.ModuleList([nn.Conv2d(d, decoder, 1) for d in dims])
+        # full-resolution skip so single 10 m pixels are not lost to the first downsampling
+        self.stem = nn.Sequential(nn.Conv2d(in_channels, decoder, 3, padding=1), nn.GELU())
+        self.fuse = nn.Sequential(nn.Conv2d(decoder * 4, decoder, 1, bias=False), nn.BatchNorm2d(decoder), nn.ReLU())
+        self.head = nn.Conv2d(decoder, n_classes, 1)
+
+    def forward(self, x):
+        size = x.shape[-2:]
+        features, y = [self.stem(x)], x
+        for embed, layers, norm, project in zip(self.embed, self.layers, self.norms, self.project):
+            y = embed(y)
+            n, c, h, w = y.shape
+            tokens = y.flatten(2).transpose(1, 2)
+            for layer in layers:
+                tokens = layer(tokens, h, w)
+            y = norm(tokens).transpose(1, 2).reshape(n, c, h, w)
+            features.append(nn.functional.interpolate(project(y), size=size, mode="bilinear", align_corners=False))
+        return self.head(self.fuse(torch.cat(features, 1)))
+
+
 def stack_channels(comp: dict) -> np.ndarray:
     """(C, H, W) float32 with NaN where there is no observation."""
     b = comp["bands"]
@@ -57,7 +123,7 @@ def normalise(x: np.ndarray, mean, std) -> np.ndarray:
 
 
 def train(x: np.ndarray, target: np.ndarray, n_classes: int, steps: int = 900, batch: int = 16, patch: int = 64,
-          seed: int = 42, log=print) -> UNet:
+          seed: int = 42, log=print, factory=UNet, lr: float = 4e-3) -> nn.Module:
     """`target` holds class indices 0..n-1, IGNORE elsewhere. Patches are centred on rarer classes too."""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -67,9 +133,9 @@ def train(x: np.ndarray, target: np.ndarray, n_classes: int, steps: int = 900, b
     weight = 1 / np.sqrt(np.maximum(counts, 1))
     weight = torch.tensor(weight / weight.mean(), dtype=torch.float32)
     present = [k for k in range(n_classes) if len(pools[k])]
-    model = UNet(x.shape[0], n_classes)
-    opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 4e-3, total_steps=steps)
+    model = factory(x.shape[0], n_classes)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr * 0.75, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps)
     loss_fn = nn.CrossEntropyLoss(weight=weight, ignore_index=IGNORE)
     model.train()
     running = 0.0
@@ -101,7 +167,7 @@ def train(x: np.ndarray, target: np.ndarray, n_classes: int, steps: int = 900, b
 
 
 @torch.no_grad()
-def predict_proba(model: UNet, x: np.ndarray, tile: int = 256, margin: int = 32) -> np.ndarray:
+def predict_proba(model: nn.Module, x: np.ndarray, tile: int = 256, margin: int = 32) -> np.ndarray:
     """Tiled inference; only the centre of each tile is kept so patch edges do not show."""
     n_classes = model.head.out_channels
     _, h, w = x.shape

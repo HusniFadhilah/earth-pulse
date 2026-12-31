@@ -5,7 +5,7 @@
 Ini **MVP**, bukan seluruh spesifikasi. Yang sudah jalan: satu alur lengkap dengan data satelit nyata untuk
 Kota Semarang (musim kemarau 2019, 2021, 2024, 2026), aplikasi web dwibahasa, API analisis, laporan, dan ekspor GIS.
 
-Tambahan untuk pilot: radar Sentinel-1, riwayat Landsat 1997-2026 beserta suhu permukaan, model U-Net, alat anotasi
+Tambahan untuk pilot: radar Sentinel-1, riwayat Landsat 1997-2026 beserta suhu permukaan, model U-Net dan transformer kecil, alat anotasi
 dan penilaian akurasi, simulasi pertumbuhan lahan terbangun, pemantauan terjadwal, serta modul Panas, Air, Perkotaan, Ruang Hijau, Pertanian, dan Pesisir per kecamatan.
 Semua angka luas adalah **estimasi peta awal**: belum ada data referensi lapangan.
 
@@ -23,11 +23,13 @@ python -m pytest -q
 ## Analisis tambahan
 
 ```bash
-pip install -r requirements-dl.txt              # menambah PyTorch, hanya untuk U-Net
-python scripts/run_extensions.py                # radar, landsat, deep, futures, sample, modules (setelah run_pilot.py)
+pip install -r requirements-dl.txt              # menambah PyTorch, untuk U-Net dan transformer
+python scripts/run_extensions.py                # radar, landsat, deep, transformer, futures, sample, modules (setelah run_pilot.py)
 python scripts/publish_web_data.py
 python scripts/train_with_annotations.py anotasi.geojson   # latih ulang dengan poligon dari halaman Anotasi
 python scripts/pulse_watch.py                   # satu kali pemantauan
+pip install nbformat nbclient ipykernel matplotlib
+python scripts/make_notebooks.py                # tulis dan jalankan notebook 00-17 (bisa dipilih: ... 05 09)
 ```
 
 Pemantauan otomatis: `.github/workflows/pulse-watch.yml` berjalan tanggal 5 dan 20 tiap bulan (bisa juga dipicu

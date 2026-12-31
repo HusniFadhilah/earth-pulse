@@ -9,7 +9,7 @@
 - 10 m mixed pixels (kampung housing under tree canopy), fishponds counted as water, mangrove merged into trees.
 - District polygons (OpenStreetMap) cover about 90% of the city polygon; district figures do not sum to city figures.
 
-- U-Net scores (like the random forest's) are agreement with pseudo-labels, not accuracy on the ground.
+- U-Net and transformer scores (like the random forest's) are agreement with pseudo-labels, not accuracy on the ground.
 - Radar water differs from optical water; fishponds, wet soil, smooth surfaces and radar shadow all affect it.
 - Landsat cropland, other vegetation and bare classes are unreliable. Sensors and composite windows differ between
   periods, so long-term differences are indicative only.

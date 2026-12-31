@@ -18,17 +18,9 @@ from sklearn.model_selection import GroupKFold
 STEPS = 900
 
 
-def run(log=print) -> dict:
-    torch.set_num_threads(2)
-    ctx = load_context()
-    cfg, grid, px = ctx.cfg, ctx.grid, ctx.grid.pixel_area_ha
-    out = ctx.out / "deep"
-    out.mkdir(exist_ok=True)
-    comps = {p.label: composite(ctx.aoi.bounds, p, grid, cfg, ctx.cache, lambda m: None)
-             for p in (dry_season(int(q.label)) for q in cfg.periods)}
-    comp = comps[cfg.training_period]
-    labels = pseudo_labels(grid, ctx.aoi.bounds, ctx.cache)
-
+def spatial_setup(ctx, comp, labels):
+    """Test pixels, blocks and training target shared by every deep model."""
+    cfg, grid = ctx.cfg, ctx.grid
     # identical test pool and folds as classify.train_and_validate
     rng = np.random.default_rng(cfg.seed)
     _, valid = features(comp, grid.mask)
@@ -45,6 +37,21 @@ def run(log=print) -> dict:
     target = index[trainable]
     pool_rc = np.flatnonzero(valid.ravel())[pool]
 
+    return y, blocks, pool, pool_rc, present, target, vblocks
+
+
+def run(log=print) -> dict:
+    torch.set_num_threads(2)
+    ctx = load_context()
+    cfg, grid, px = ctx.cfg, ctx.grid, ctx.grid.pixel_area_ha
+    out = ctx.out / "deep"
+    out.mkdir(exist_ok=True)
+    comps = {p.label: composite(ctx.aoi.bounds, p, grid, cfg, ctx.cache, lambda m: None)
+             for p in (dry_season(int(q.label)) for q in cfg.periods)}
+    comp = comps[cfg.training_period]
+    labels = pseudo_labels(grid, ctx.aoi.bounds, ctx.cache)
+
+    y, blocks, pool, pool_rc, present, target, vblocks = spatial_setup(ctx, comp, labels)
     raw = deep.stack_channels(comp)
     oof = np.zeros(len(pool), "uint8")
     folds = list(GroupKFold(cfg.n_folds).split(pool, groups=vblocks[pool]))

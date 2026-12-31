@@ -138,3 +138,13 @@ def test_paddy_cycles_needs_flood_then_growth():
         series[start + 2:start + 9, 0, 0] = -13
     series[:, 0, 1] = -22                       # open water: stays low
     assert paddy_cycles(series, days)[0].tolist() == [2, 0, 0]
+
+
+def test_transformer_keeps_resolution_and_class_count():
+    import torch
+
+    from earthpulse.deep import MiniSegFormer
+
+    model = MiniSegFormer(12, 6).eval()
+    with torch.no_grad():
+        assert model(torch.zeros(2, 12, 64, 64)).shape == (2, 6, 64, 64)

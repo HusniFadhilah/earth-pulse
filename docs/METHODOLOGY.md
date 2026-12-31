@@ -32,6 +32,8 @@
   composites at 30 m for 1995-99, 2004-06, 2014-16, 2021 and 2025-26; surface temperature from the thermal band.
 - **U-Net**: 12 input channels, about 265,000 parameters, trained on WorldCover pseudo-labels with the same spatial
   blocks as the random forest and scored on the same test pixels.
+- **Transformer**: a compact SegFormer-style network (about 438,000 parameters) trained from scratch, with the same
+  folds, test pixels and step count as the U-Net. It is not the published SegFormer and has no pretrained weights.
 - **Annotation and accuracy**: stratified random sample points and hand-drawn polygons, both kept in the browser.
   Accuracy and area estimates follow Olofsson et al. (2014) from the labelled points.
 - **Simulation**: demand is a linear trend of built-up area; a random forest scores where new built-up appears; a

@@ -1,0 +1,156 @@
+{
+ "source": "Sentinel-1 RTC gamma0 (Microsoft Planetary Computer)",
+ "orbit": [
+  "ascending",
+  127
+ ],
+ "threshold_vh_db": -17.5,
+ "threshold_rule": "maximum IoU with ESA WorldCover water on the 2021 composite (calibration, not validation)",
+ "periods": [
+  {
+   "label": "2019",
+   "scenes": 12,
+   "scene_ids": [
+    "S1A_IW_GRDH_1SDV_20190602T105827_20190602T105855_027499_031A66_rtc",
+    "S1A_IW_GRDH_1SDV_20190614T105828_20190614T105856_027674_031FB2_rtc",
+    "S1A_IW_GRDH_1SDV_20190626T105828_20190626T105857_027849_0324EC_rtc",
+    "S1A_IW_GRDH_1SDV_20190708T105829_20190708T105857_028024_032A3F_rtc",
+    "S1A_IW_GRDH_1SDV_20190720T105830_20190720T105858_028199_032F85_rtc",
+    "S1A_IW_GRDH_1SDV_20190801T105831_20190801T105859_028374_0334DD_rtc",
+    "S1A_IW_GRDH_1SDV_20190813T105832_20190813T105900_028549_033A8D_rtc",
+    "S1A_IW_GRDH_1SDV_20190825T105832_20190825T105901_028724_034097_rtc",
+    "S1A_IW_GRDH_1SDV_20190906T105833_20190906T105901_028899_0346B2_rtc",
+    "S1A_IW_GRDH_1SDV_20190918T105833_20190918T105901_029074_034CC0_rtc",
+    "S1A_IW_GRDH_1SDV_20190930T105834_20190930T105902_029249_0352C8_rtc",
+    "S1A_IW_GRDH_1SDV_20191012T105834_20191012T105902_029424_0358C9_rtc"
+   ],
+   "water_ha": 2262.2,
+   "optical_water_ha": 2081.4,
+   "radar_optical_water_iou": 0.584,
+   "median_vh_db": -13.03,
+   "median_vv_db": -7.02
+  },
+  {
+   "label": "2021",
+   "scenes": 8,
+   "scene_ids": [
+    "S1A_IW_GRDH_1SDV_20210721T105842_20210721T105911_038874_04965E_rtc",
+    "S1A_IW_GRDH_1SDV_20210814T105844_20210814T105912_039224_04A182_rtc",
+    "S1A_IW_GRDH_1SDV_20210826T105844_20210826T105913_039399_04A77A_rtc",
+    "S1A_IW_GRDH_1SDV_20210907T105845_20210907T105913_039574_04AD90_rtc",
+    "S1A_IW_GRDH_1SDV_20210919T105845_20210919T105914_039749_04B37D_rtc",
+    "S1A_IW_GRDH_1SDV_20211001T105846_20211001T105914_039924_04B982_rtc",
+    "S1A_IW_GRDH_1SDV_20211013T105846_20211013T105914_040099_04BF96_rtc",
+    "S1A_IW_GRDH_1SDV_20211025T105846_20211025T105914_040274_04C5AB_rtc"
+   ],
+   "water_ha": 1665.9,
+   "optical_water_ha": 2145.0,
+   "radar_optical_water_iou": 0.637,
+   "median_vh_db": -12.49,
+   "median_vv_db": -6.54
+  },
+  {
+   "label": "2024",
+   "scenes": 8,
+   "scene_ids": [
+    "S1A_IW_GRDH_1SDV_20240611T105853_20240611T105922_054274_069A23_rtc",
+    "S1A_IW_GRDH_1SDV_20240623T105853_20240623T105921_054449_06A034_rtc",
+    "S1A_IW_GRDH_1SDV_20240705T105852_20240705T105904_054624_06A64B_rtc",
+    "S1A_IW_GRDH_1SDV_20240717T105852_20240717T105920_054799_06AC57_rtc",
+    "S1A_IW_GRDH_1SDV_20240729T105851_20240729T105920_054974_06B274_rtc",
+    "S1A_IW_GRDH_1SDV_20240810T105851_20240810T105920_055149_06B896_rtc",
+    "S1A_IW_GRDH_1SDV_20240927T105853_20240927T105921_055849_06D362_rtc",
+    "S1A_IW_GRDH_1SDV_20241021T105853_20241021T105922_056199_06E134_rtc"
+   ],
+   "water_ha": 1465.1,
+   "optical_water_ha": 2079.5,
+   "radar_optical_water_iou": 0.594,
+   "median_vh_db": -12.35,
+   "median_vv_db": -6.41
+  },
+  {
+   "label": "2026",
+   "scenes": 12,
+   "scene_ids": [
+    "S1C_IW_GRDH_1SDV_20260607T105717_20260607T105758_007998_010449_rtc",
+    "S1D_IW_GRDH_1SDV_20260608T105727_20260608T105808_003143_005762_rtc",
+    "S1D_IW_GRDH_1SDV_20260620T105728_20260620T105809_003318_005D1B_rtc",
+    "S1C_IW_GRDH_1SDV_20260626T105715_20260626T105756_008275_0105E1_rtc",
+    "S1C_IW_GRDH_1SDV_20260708T105716_20260708T105756_008450_010B9E_rtc",
+    "S1C_IW_GRDH_1SDV_20260720T105716_20260720T105757_008625_01116E_rtc",
+    "S1C_IW_GRDH_1SDV_20260801T105717_20260801T105758_008800_011730_rtc",
+    "S1C_IW_GRDH_1SDV_20260813T105718_20260813T105759_008975_011D00_rtc",
+    "S1C_IW_GRDH_1SDV_20260906T105719_20260906T105800_009325_0128BA_rtc",
+    "S1C_IW_GRDH_1SDV_20260918T105719_20260918T105800_009500_012E7D_rtc",
+    "S1C_IW_GRDH_1SDV_20260930T105719_20260930T105800_009675_013442_rtc",
+    "S1C_IW_GRDH_1SDV_20261012T105719_20261012T105800_009850_013A28_rtc"
+   ],
+   "water_ha": 2104.7,
+   "optical_water_ha": 1967.7,
+   "radar_optical_water_iou": 0.597,
+   "median_vh_db": -12.5,
+   "median_vv_db": -6.62
+  }
+ ],
+ "layers": {
+  "2019": {
+   "composite": "s1_rgb_2019.webp",
+   "vh": "s1_vh_2019.webp",
+   "water": "s1_water_2019.png"
+  },
+  "2021": {
+   "composite": "s1_rgb_2021.webp",
+   "vh": "s1_vh_2021.webp",
+   "water": "s1_water_2021.png"
+  },
+  "2024": {
+   "composite": "s1_rgb_2024.webp",
+   "vh": "s1_vh_2024.webp",
+   "water": "s1_water_2024.png"
+  },
+  "2026": {
+   "composite": "s1_rgb_2026.webp",
+   "vh": "s1_vh_2026.webp",
+   "water": "s1_water_2026.png"
+  },
+  "change": {
+   "log_ratio": "s1_logratio.webp",
+   "wet_only_water": "s1_wet_only_water.png"
+  }
+ },
+ "corners": [
+  [
+   110.2671168,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -6.927892
+  ],
+  [
+   110.5089085,
+   -7.114632
+  ],
+  [
+   110.2671168,
+   -7.114632
+  ]
+ ],
+ "change": {
+  "t1": "2019",
+  "t2": "2026",
+  "backscatter_increase_ha": 4698.0,
+  "backscatter_decrease_ha": 2258.0
+ },
+ "wet_season": {
+  "start": "2026-01-01",
+  "end": "2026-03-31",
+  "scenes": 12,
+  "water_ha": 1802.5,
+  "wet_only_water_ha": 86.4
+ },
+ "caveats": [
+  "Water is mapped from low VH backscatter; smooth surfaces such as runways can look like water.",
+  "Wet-only water is a candidate inundation signal and includes flooded rice fields; it is not a verified flood map."
+ ]
+}

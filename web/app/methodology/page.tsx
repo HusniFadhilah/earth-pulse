@@ -15,16 +15,18 @@ export default function Page() {
   ];
   const sources: [string, string, string, string][] = [
     ["Copernicus Sentinel-2 L2A (AWS, Element 84)", "Free, full and open; attribution required", "https://dataspace.copernicus.eu", "10/20 m"],
+    ["Sentinel-1 RTC (Microsoft Planetary Computer)", "CC BY 4.0; contains modified Copernicus Sentinel data", "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc", "10 m"],
+    ["Landsat Collection 2 Level 2 (Microsoft Planetary Computer)", "Public domain; courtesy of the U.S. Geological Survey", "https://www.usgs.gov/landsat-missions", "30 m"],
+    ["Copernicus DEM GLO-30", "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA", "https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30", "30 m"],
     ["ESA WorldCover 2021 v200", "CC BY 4.0", "https://esa-worldcover.org", "10 m"],
     ["OpenStreetMap (boundaries, basemap, place search)", "ODbL 1.0; public tile and Nominatim servers are for light use only", "https://www.openstreetmap.org/copyright", "vector"],
     ["Terrain Tiles on AWS (3D)", "Open data; attribution to Mapzen and source DEMs", "https://registry.opendata.aws/terrain-tiles/", "~30 m here"],
   ];
   const missing: [string, string][] = [
-    ["Deep segmentation (U-Net, SegFormer, foundation models) and annotation studio", "Segmentasi deep learning (U-Net, SegFormer, foundation model) dan studio anotasi"],
-    ["Radar (Sentinel-1) processing and optical–radar fusion; flood mapping", "Pengolahan radar (Sentinel-1), fusi optik–radar, dan pemetaan banjir"],
-    ["Landsat long-term history (before 2019) and land surface temperature", "Riwayat panjang Landsat (sebelum 2019) dan suhu permukaan"],
-    ["Dedicated urban, agriculture, coast, heat modules; future simulation", "Modul khusus perkotaan, pertanian, pesisir, panas; simulasi masa depan"],
-    ["Accounts, billing, multi-tenancy, scheduled monitoring and alerts", "Akun, penagihan, multi-tenant, pemantauan terjadwal dan notifikasi"],
+    ["DeepLabV3+, SegFormer and foundation models", "DeepLabV3+, SegFormer, dan foundation model"],
+    ["Optical–radar fusion models and flood-event mapping", "Model fusi optik–radar dan pemetaan kejadian banjir"],
+    ["Dedicated urban, agriculture, coast and heat modules", "Modul khusus perkotaan, pertanian, pesisir, dan panas"],
+    ["Accounts, billing, multi-tenancy, shared annotations, e-mail alerts", "Akun, penagihan, multi-tenant, anotasi bersama, notifikasi e-mail"],
   ];
   return (
     <>

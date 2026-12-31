@@ -1,0 +1,412 @@
+{
+ "source": "Landsat Collection 2 Level-2 (USGS, via Microsoft Planetary Computer)",
+ "resolution_m": 30,
+ "periods": [
+  {
+   "label": "1997",
+   "years": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999
+   ],
+   "platforms": [
+    "landsat-5",
+    "landsat-7"
+   ],
+   "scenes": 16,
+   "scene_ids": [
+    "LT05_L2SP_120065_19970831_02_T1",
+    "LT05_L2SP_120065_19970815_02_T1",
+    "LT05_L2SP_120065_19990906_02_T1",
+    "LT05_L2SP_120065_19950826_02_T1",
+    "LT05_L2SP_120065_19990821_02_T1",
+    "LT05_L2SP_120065_19950911_02_T1",
+    "LT05_L2SP_120065_19970916_02_T1",
+    "LE07_L2SP_120065_19990813_02_T1",
+    "LT05_L2SP_120065_19970730_02_T1",
+    "LT05_L2SP_120065_19971018_02_T1",
+    "LT05_L2SP_120065_19960727_02_T1",
+    "LT05_L2SP_120065_19960812_02_T1",
+    "LT05_L2SP_120065_19960625_02_T1",
+    "LT05_L2SP_120065_19951013_02_T2",
+    "LT05_L2SP_120065_19960711_02_T1",
+    "LT05_L2SP_120065_19990922_02_T1"
+   ],
+   "observed_pct": 100.0,
+   "comparable": true,
+   "areas_ha": {
+    "1": 2401.2,
+    "2": 6475.2,
+    "3": 4561.2,
+    "4": 14891.0,
+    "5": 10175.3,
+    "6": 161.5
+   },
+   "median_ndvi": 0.486,
+   "lst_median_c": 35.6,
+   "lst_by_class_c": {
+    "water": 29.05,
+    "trees": 32.04,
+    "cropland": 35.45,
+    "built": 38.92
+   },
+   "built_minus_trees_c": 6.88
+  },
+  {
+   "label": "2005",
+   "years": [
+    2004,
+    2005,
+    2006
+   ],
+   "platforms": [
+    "landsat-7"
+   ],
+   "scenes": 16,
+   "scene_ids": [
+    "LE07_L2SP_120065_20050829_02_T1",
+    "LE07_L2SP_120065_20060731_02_T1",
+    "LE07_L2SP_120065_20050610_02_T1",
+    "LE07_L2SP_120065_20040623_02_T1",
+    "LE07_L2SP_120065_20040725_02_T1",
+    "LE07_L2SP_120065_20040911_02_T1",
+    "LE07_L2SP_120065_20040810_02_T1",
+    "LE07_L2SP_120065_20041013_02_T1",
+    "LE07_L2SP_120065_20060629_02_T1",
+    "LE07_L2SP_120065_20060917_02_T1",
+    "LE07_L2SP_120065_20050813_02_T1",
+    "LE07_L2SP_120065_20041029_02_T1",
+    "LE07_L2SP_120065_20060715_02_T1",
+    "LE07_L2SP_120065_20061019_02_T1",
+    "LE07_L2SP_120065_20040607_02_T1",
+    "LE07_L2SP_120065_20060613_02_T1"
+   ],
+   "observed_pct": 100.0,
+   "comparable": true,
+   "areas_ha": {
+    "1": 2552.5,
+    "2": 8374.6,
+    "3": 4239.7,
+    "4": 11851.5,
+    "5": 11524.9,
+    "6": 122.3
+   },
+   "median_ndvi": 0.492,
+   "lst_median_c": 37.09,
+   "lst_by_class_c": {
+    "water": 30.6,
+    "trees": 33.21,
+    "cropland": 37.19,
+    "built": 41.6
+   },
+   "built_minus_trees_c": 8.39
+  },
+  {
+   "label": "2015",
+   "years": [
+    2014,
+    2015,
+    2016
+   ],
+   "platforms": [
+    "landsat-7",
+    "landsat-8"
+   ],
+   "scenes": 16,
+   "scene_ids": [
+    "LC08_L2SP_120065_20141001_02_T1",
+    "LC08_L2SP_120065_20150918_02_T1",
+    "LC08_L2SP_120065_20140830_02_T1",
+    "LC08_L2SP_120065_20150902_02_T1",
+    "LC08_L2SP_120065_20150630_02_T1",
+    "LC08_L2SP_120065_20150614_02_T1",
+    "LC08_L2SP_120065_20160819_02_T1",
+    "LC08_L2SP_120065_20150817_02_T1",
+    "LC08_L2SP_120065_20151020_02_T1",
+    "LC08_L2SP_120065_20150716_02_T1",
+    "LC08_L2SP_120065_20160616_02_T1",
+    "LC08_L2SP_120065_20150801_02_T1",
+    "LC08_L2SP_120065_20140915_02_T1",
+    "LC08_L2SP_120065_20140814_02_T1",
+    "LC08_L2SP_120065_20160702_02_T1",
+    "LE07_L2SP_120065_20140923_02_T1"
+   ],
+   "observed_pct": 100.0,
+   "comparable": true,
+   "areas_ha": {
+    "1": 2479.7,
+    "2": 9457.2,
+    "3": 8267.7,
+    "4": 4449.8,
+    "5": 13869.5,
+    "6": 141.7
+   },
+   "median_ndvi": 0.504,
+   "lst_median_c": 38.9,
+   "lst_by_class_c": {
+    "water": 31.16,
+    "trees": 34.86,
+    "cropland": 38.07,
+    "built": 42.72
+   },
+   "built_minus_trees_c": 7.86
+  },
+  {
+   "label": "2021",
+   "years": [
+    2021
+   ],
+   "platforms": [
+    "landsat-7",
+    "landsat-8"
+   ],
+   "scenes": 13,
+   "scene_ids": [
+    "LC08_L2SP_120065_20210817_02_T1",
+    "LC08_L2SP_120065_20210918_02_T1",
+    "LC08_L2SP_120065_20210902_02_T1",
+    "LE07_L2SP_120065_20210825_02_T1",
+    "LE07_L2SP_120065_20210910_02_T1",
+    "LE07_L2SP_120065_20211012_02_T1",
+    "LE07_L2SP_120065_20210724_02_T1",
+    "LE07_L2SP_120065_20210606_02_T1",
+    "LC08_L2SP_120065_20210801_02_T1",
+    "LE07_L2SP_120065_20210809_02_T1",
+    "LC08_L2SP_120065_20210630_02_T1",
+    "LC08_L2SP_120065_20211020_02_T1",
+    "LE07_L2SP_120065_20210708_02_T1"
+   ],
+   "observed_pct": 100.0,
+   "comparable": true,
+   "areas_ha": {
+    "1": 2086.4,
+    "2": 12118.4,
+    "3": 6174.9,
+    "4": 4186.5,
+    "5": 14002.0,
+    "6": 97.3
+   },
+   "median_ndvi": 0.526,
+   "lst_median_c": 35.62,
+   "lst_by_class_c": {
+    "water": 31.18,
+    "trees": 32.6,
+    "cropland": 35.46,
+    "built": 39.04
+   },
+   "built_minus_trees_c": 6.44
+  },
+  {
+   "label": "2026",
+   "years": [
+    2025,
+    2026
+   ],
+   "platforms": [
+    "landsat-8",
+    "landsat-9"
+   ],
+   "scenes": 16,
+   "scene_ids": [
+    "LC08_L2SP_120065_20261002_02_T1",
+    "LC08_L2SP_120065_20260916_02_T1",
+    "LC08_L2SP_120065_20260730_02_T1",
+    "LC08_L2SP_120065_20260831_02_T1",
+    "LC08_L2SP_120065_20260815_02_T1",
+    "LC08_L2SP_120065_20250727_02_T1",
+    "LC09_L2SP_120065_20260604_02_T1",
+    "LC09_L2SP_120065_20260924_02_T1",
+    "LC09_L2SP_120065_20260620_02_T1",
+    "LC09_L2SP_120065_20260722_02_T1",
+    "LC09_L2SP_120065_20260807_02_T1",
+    "LC08_L2SP_120065_20260628_02_T1",
+    "LC08_L2SP_120065_20260714_02_T1",
+    "LC09_L2SP_120065_20250905_02_T1",
+    "LC09_L2SP_120065_20260908_02_T1",
+    "LC09_L2SP_120065_20250719_02_T1"
+   ],
+   "observed_pct": 100.0,
+   "comparable": true,
+   "areas_ha": {
+    "1": 2156.9,
+    "2": 8188.7,
+    "3": 8291.7,
+    "4": 3015.2,
+    "5": 16873.9,
+    "6": 139.0
+   },
+   "median_ndvi": 0.465,
+   "lst_median_c": 39.59,
+   "lst_by_class_c": {
+    "water": 31.66,
+    "trees": 35.63,
+    "cropland": 38.8,
+    "built": 41.93
+   },
+   "built_minus_trees_c": 6.3
+  }
+ ],
+ "layers": {
+  "1997": {
+   "truecolor": "ls_true_1997.webp",
+   "landcover": "ls_lc_1997.png",
+   "lst": "ls_lst_1997.webp"
+  },
+  "2005": {
+   "truecolor": "ls_true_2005.webp",
+   "landcover": "ls_lc_2005.png",
+   "lst": "ls_lst_2005.webp"
+  },
+  "2015": {
+   "truecolor": "ls_true_2015.webp",
+   "landcover": "ls_lc_2015.png",
+   "lst": "ls_lst_2015.webp"
+  },
+  "2021": {
+   "truecolor": "ls_true_2021.webp",
+   "landcover": "ls_lc_2021.png",
+   "lst": "ls_lst_2021.webp"
+  },
+  "2026": {
+   "truecolor": "ls_true_2026.webp",
+   "landcover": "ls_lc_2026.png",
+   "lst": "ls_lst_2026.webp"
+  }
+ },
+ "corners": [
+  [
+   110.2671166,
+   -6.9277111
+  ],
+  [
+   110.5091812,
+   -6.9277111
+  ],
+  [
+   110.5091812,
+   -7.1147217
+  ],
+  [
+   110.2671166,
+   -7.1147217
+  ]
+ ],
+ "common_ha": 38665.5,
+ "validation": {
+  "reference": "ESA WorldCover 2021 (30 m mode), pseudo-labels",
+  "report": {
+   "overall_accuracy": 0.7694,
+   "balanced_accuracy": 0.6602,
+   "mean_iou": 0.4886,
+   "macro_f1": 0.602,
+   "per_class": {
+    "1": {
+     "precision_users": 0.9158,
+     "recall_producers": 0.8926,
+     "f1_dice": 0.9041,
+     "iou": 0.8249,
+     "support": 23336
+    },
+    "2": {
+     "precision_users": 0.9498,
+     "recall_producers": 0.704,
+     "f1_dice": 0.8086,
+     "iou": 0.6787,
+     "support": 184868
+    },
+    "3": {
+     "precision_users": 0.2738,
+     "recall_producers": 0.6299,
+     "f1_dice": 0.3817,
+     "iou": 0.2358,
+     "support": 28759
+    },
+    "4": {
+     "precision_users": 0.3052,
+     "recall_producers": 0.7082,
+     "f1_dice": 0.4266,
+     "iou": 0.2711,
+     "support": 19868
+    },
+    "5": {
+     "precision_users": 0.9401,
+     "recall_producers": 0.8586,
+     "f1_dice": 0.8975,
+     "iou": 0.814,
+     "support": 171411
+    },
+    "6": {
+     "precision_users": 0.2283,
+     "recall_producers": 0.168,
+     "f1_dice": 0.1935,
+     "iou": 0.1071,
+     "support": 1375
+    }
+   },
+   "confusion_matrix": [
+    [
+     20830,
+     56,
+     1563,
+     524,
+     247,
+     116
+    ],
+    [
+     1040,
+     130143,
+     31818,
+     15974,
+     5851,
+     42
+    ],
+    [
+     568,
+     3459,
+     18116,
+     4767,
+     1793,
+     56
+    ],
+    [
+     50,
+     1490,
+     3194,
+     14071,
+     935,
+     128
+    ],
+    [
+     101,
+     1879,
+     11377,
+     10440,
+     147175,
+     439
+    ],
+    [
+     156,
+     1,
+     101,
+     327,
+     559,
+     231
+    ]
+   ],
+   "classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ },
+ "caveats": [
+  "Model trained on 2021 only; older sensors (TM/ETM+) are harmonised to OLI but residual differences and fewer clear scenes affect early years.",
+  "Land surface temperature is a satellite-overpass (morning) surface value, not air temperature."
+ ]
+}

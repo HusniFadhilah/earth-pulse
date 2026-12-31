@@ -23,4 +23,20 @@
 11. **Areas**: pixel counting in UTM. Accuracy-adjusted areas (Olofsson et al. 2014) need an independent reference
     sample and are not computed.
 
+## Extensions (Semarang pilot)
+
+- **Sentinel-1**: radiometrically terrain-corrected gamma0 (Planetary Computer), one orbit track for all years,
+  median of up to 12 dry-season scenes in linear power. Radar water = VH below a threshold calibrated once against
+  WorldCover water on 2021.
+- **Landsat**: Collection 2 Level 2, QA_PIXEL masking, ETM+ harmonised to OLI (Roy et al. 2016), multi-year median
+  composites at 30 m for 1995-99, 2004-06, 2014-16, 2021 and 2025-26; surface temperature from the thermal band.
+- **U-Net**: 12 input channels, about 265,000 parameters, trained on WorldCover pseudo-labels with the same spatial
+  blocks as the random forest and scored on the same test pixels.
+- **Annotation and accuracy**: stratified random sample points and hand-drawn polygons, both kept in the browser.
+  Accuracy and area estimates follow Olofsson et al. (2014) from the labelled points.
+- **Simulation**: demand is a linear trend of built-up area; a random forest scores where new built-up appears; a
+  cellular allocation places it. Calibrated on 2019-2024, checked on 2024-2026 with the Figure of Merit.
+- **Monitoring**: latest 90 days against the same window a year earlier at 20 m. A pixel is a candidate only when
+  NDVI drops from above 0.5 to below 0.3 and stays low for the whole window.
+
 `manifest.json` in every run records configuration, library versions, scene IDs and SHA-256 of outputs.

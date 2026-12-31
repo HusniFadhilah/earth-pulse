@@ -7,4 +7,3 @@ web/public/maplibre/
 __pycache__/
 .pytest_cache/
 .env
-*.tsbuildinfo

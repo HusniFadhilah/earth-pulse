@@ -17,3 +17,9 @@ for f in ("summary.json", "manifest.json", "aoi.geojson"):
     shutil.copy(src / f, dst / f)
 shutil.copy(ROOT / "data/aoi/kecamatan.geojson", dst / "kecamatan.geojson")
 print(sum(p.stat().st_size for p in dst.rglob("*") if p.is_file()) / 1e6, "MB")
+
+# extension results (radar, Landsat, U-Net, scenarios, reference sample)
+ext = src / "ext"
+if ext.exists():
+    shutil.copytree(ext, dst / "ext", ignore=shutil.ignore_patterns("s1_vh_db_*", "landsat_lst_*", "custom"))
+    print("with extensions:", sum(p.stat().st_size for p in dst.rglob("*") if p.is_file()) / 1e6, "MB")

@@ -1,0 +1,41 @@
+{
+ "run_at": "2026-12-31T05:35:05Z",
+ "current": {
+  "start": "2026-10-02",
+  "end": "2026-12-31",
+  "scenes": 12
+ },
+ "baseline": {
+  "start": "2025-10-02",
+  "end": "2025-12-31",
+  "scenes": 12
+ },
+ "status": "ok",
+ "comparable_pct": 99.9,
+ "possible_construction_ha": 261.3,
+ "vegetation_loss_ha": 14.5,
+ "thresholds": {
+  "construction_ha": 100.0,
+  "vegetation_ha": 150.0
+ },
+ "alert": true,
+ "layer": "flags.png",
+ "corners": [
+  [
+   110.2670261,
+   -6.9278919
+  ],
+  [
+   110.5089992,
+   -6.9278919
+  ],
+  [
+   110.5089992,
+   -7.1147218
+  ],
+  [
+   110.2670261,
+   -7.1147218
+  ]
+ ]
+}

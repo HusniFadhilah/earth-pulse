@@ -7,9 +7,15 @@ persistence filter · landscape metrics · time slider and swipe compare · pixe
 AOI by place, district, drawing, coordinates, GeoJSON, KML, GeoPackage, zipped shapefile · estimate/run/cancel/delete
 jobs · reports (PDF, DOCX, HTML, MD; ID and EN) · CSV, XLSX, COG, GeoJSON, GeoPackage export · ID/EN interface.
 
+## Added for the Semarang pilot
+Sentinel-1 RTC processing (radar water and backscatter change) · Landsat history 1997-2026 with land surface
+temperature · U-Net segmentation compared with the random forest · polygon annotation, retraining script and
+accuracy assessment · built-up growth simulation · scheduled change monitoring (GitHub Actions, twice a month).
+These cover the pilot city only; they are not yet available for user-defined areas in the web app.
+
 ## Not built
-Deep-learning segmentation (U-Net, DeepLabV3+, SegFormer), foundation and zero-shot models · annotation studio ·
-Sentinel-1 and Landsat processing · land surface temperature · dedicated Urban/Green/Agri/Water/Coast/Heat modules ·
-super-resolution/enhancement · distribution-shift monitor · Earth Futures simulation · Pulse Watch scheduling and
-alerts · research lab / experiment tracking · PostGIS, Celery, object storage · accounts, plans, billing, tenant
-isolation · Google Earth Engine adapter · CesiumJS globe · several of the 27 listed routes and notebooks 05–17.
+DeepLabV3+, SegFormer, foundation and zero-shot models · learned optical-radar fusion and flood-event mapping ·
+dedicated Urban/Green/Agri/Water/Coast/Heat modules · super-resolution · distribution-shift monitor · shared
+(server-side) annotation projects · e-mail/push alerts · experiment tracking · PostGIS, Celery, object storage ·
+accounts, plans, billing, tenant isolation · Google Earth Engine adapter · CesiumJS globe · several of the 27 listed
+routes and notebooks 05-17.

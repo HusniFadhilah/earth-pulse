@@ -42,15 +42,19 @@ function setImage(map: MLMap, img: Img | null | undefined) {
   map.addSource("img", { type: "image", url: img.url, coordinates: img.corners as any });
   map.addLayer({ id: "img", type: "raster", source: "img",
     paint: { "raster-opacity": img.opacity ?? 1, "raster-resampling": "nearest", "raster-fade-duration": 0 } },
-    map.getLayer("outline") ? "outline" : undefined);
+    ["outline", "vectors", "vectors-pt"].find((l) => map.getLayer(l)));
 }
 
 function setLines(map: MLMap, id: string, data: GeoJSON.FeatureCollection | null | undefined, color: string, width: number) {
   if (map.getLayer(id)) map.removeLayer(id);
+  if (map.getLayer(`${id}-pt`)) map.removeLayer(`${id}-pt`);
   if (map.getSource(id)) map.removeSource(id);
   if (!data) return;
   map.addSource(id, { type: "geojson", data });
-  map.addLayer({ id, type: "line", source: id, paint: { "line-color": color, "line-width": width } });
+  const paint: any = ["coalesce", ["get", "color"], color]; // features may carry their own colour
+  map.addLayer({ id, type: "line", source: id, paint: { "line-color": paint, "line-width": width } });
+  map.addLayer({ id: `${id}-pt`, type: "circle", source: id, filter: ["==", ["geometry-type"], "Point"],
+    paint: { "circle-color": paint, "circle-radius": 4, "circle-stroke-color": "#07131b", "circle-stroke-width": 1 } });
 }
 
 /** Remounts when the number of maps or the extent changes, so no effect ever touches a removed or unloaded map. */

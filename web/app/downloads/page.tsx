@@ -16,8 +16,8 @@ export default function Page() {
         );
         return (
           <div className="space-y-3">
-            {group(t("Scientific report (Indonesian)", "Laporan ilmiah (Indonesia)"), ["pdf", "docx", "html", "md"].map((e) => `reports/report_id.${e}`))}
-            {group(t("Scientific report (English)", "Laporan ilmiah (Inggris)"), ["pdf", "docx", "html", "md"].map((e) => `reports/report_en.${e}`))}
+            {group(t("Scientific report (Indonesian)", "Laporan ilmiah (Indonesia)"), ["pdf", "docx", "htm", "md"].map((e) => `reports/report_id.${e}`))}
+            {group(t("Scientific report (English)", "Laporan ilmiah (Inggris)"), ["pdf", "docx", "htm", "md"].map((e) => `reports/report_en.${e}`))}
             {group(t("Tables", "Tabel"), ["earthpulse_tables.xlsx", "areas.csv", "transitions.csv", "districts.csv", "scenes.csv"].map((f) => `tables/${f}`))}
             {group(t("Cloud Optimized GeoTIFF", "Cloud Optimized GeoTIFF"), [...years.flatMap((y) => [`rasters/landcover_${y}.tif`, `rasters/confidence_${y}.tif`]), `rasters/transitions_${a}_${b}.tif`, `rasters/dndvi_${a}_${b}.tif`],
               t("NDVI, entropy and observation-count GeoTIFFs are produced too when you run the pipeline.", "GeoTIFF NDVI, entropi, dan jumlah pengamatan juga dihasilkan saat alur dijalankan."))}

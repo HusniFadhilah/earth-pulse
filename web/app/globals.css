@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep: #07131b;
+  --color-ocean: #0b2335;
+  --color-sat: #38bdf8;
+  --color-veg: #22c55e;
+  --color-water: #06b6d4;
+  --color-coral: #f97316;
+  --color-amber: #fbbf24;
+  --color-violet: #8b5cf6;
+  --color-cloud: #f8fafc;
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body { background: var(--color-deep); color: var(--color-cloud); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-head); }
+
+.panel { @apply rounded-xl border border-white/10 bg-ocean p-4; }
+.sheet { @apply min-w-0 overflow-x-auto rounded-xl bg-cloud p-4 text-slate-900; }
+.btn { @apply cursor-pointer rounded-lg border border-white/15 px-3 py-1.5 text-sm hover:border-sat disabled:cursor-not-allowed disabled:opacity-40; }
+.btn-on { @apply border-sat bg-sat font-semibold text-deep; }
+.field { @apply w-full rounded-lg border border-white/15 bg-deep px-2 py-1.5 text-sm; }
+.mono { font-family: var(--font-mono); }
+table.data { @apply w-full border-collapse text-xs; }
+table.data th, table.data td { @apply border-b border-slate-200 px-2 py-1.5 text-right whitespace-nowrap; }
+table.data th:first-child, table.data td:first-child { @apply text-left; }
+.scroll { @apply overflow-x-auto; }
+.maplibregl-ctrl-attrib { color: #0f172a; font-size: 10px; }

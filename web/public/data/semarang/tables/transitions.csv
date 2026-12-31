@@ -1,0 +1,37 @@
+from,to,area_ha,pct_of_initial_class,pct_of_comparable_area,confident_area_ha
+Water (incl. fishponds),Water (incl. fishponds),1756.94,84.43,4.546,
+Water (incl. fishponds),Trees / forest,8.06,0.39,0.021,0.6
+Water (incl. fishponds),Shrub / grass / wetland,84.88,4.08,0.22,13.19
+Water (incl. fishponds),Cropland,56.92,2.74,0.147,11.9
+Water (incl. fishponds),Built-up,25.6,1.23,0.066,6.81
+Water (incl. fishponds),Bare / sparse,148.65,7.14,0.385,105.08
+Trees / forest,Water (incl. fishponds),14.5,0.13,0.038,2.12
+Trees / forest,Trees / forest,7889.14,72.24,20.414,
+Trees / forest,Shrub / grass / wetland,965.73,8.84,2.499,190.16
+Trees / forest,Cropland,966.84,8.85,2.502,139.08
+Trees / forest,Built-up,1038.64,9.51,2.688,222.0
+Trees / forest,Bare / sparse,45.81,0.42,0.119,16.34
+Shrub / grass / wetland,Water (incl. fishponds),97.06,3.72,0.251,22.77
+Shrub / grass / wetland,Trees / forest,375.07,14.39,0.971,35.34
+Shrub / grass / wetland,Shrub / grass / wetland,1246.86,47.83,3.226,
+Shrub / grass / wetland,Cropland,380.27,14.59,0.984,25.27
+Shrub / grass / wetland,Built-up,425.26,16.31,1.1,26.15
+Shrub / grass / wetland,Bare / sparse,82.48,3.16,0.213,17.84
+Cropland,Water (incl. fishponds),52.61,0.75,0.136,23.23
+Cropland,Trees / forest,1493.13,21.21,3.864,221.58
+Cropland,Shrub / grass / wetland,1278.61,18.16,3.309,192.97
+Cropland,Cropland,3231.0,45.89,8.361,
+Cropland,Built-up,862.25,12.25,2.231,107.85
+Cropland,Bare / sparse,123.04,1.75,0.318,34.07
+Built-up,Water (incl. fishponds),6.33,0.04,0.016,1.3
+Built-up,Trees / forest,206.82,1.38,0.535,11.15
+Built-up,Shrub / grass / wetland,358.29,2.39,0.927,21.11
+Built-up,Cropland,434.18,2.89,1.123,44.12
+Built-up,Built-up,13701.8,91.27,35.455,
+Built-up,Bare / sparse,305.02,2.03,0.789,91.91
+Bare / sparse,Water (incl. fishponds),39.02,3.96,0.101,9.2
+Bare / sparse,Trees / forest,7.13,0.72,0.018,0.91
+Bare / sparse,Shrub / grass / wetland,74.25,7.54,0.192,9.42
+Bare / sparse,Cropland,71.63,7.28,0.185,11.73
+Bare / sparse,Built-up,472.24,47.98,1.222,181.64
+Bare / sparse,Bare / sparse,319.96,32.51,0.828,

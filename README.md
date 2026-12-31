@@ -1,0 +1,45 @@
+# EARTH PULSE
+
+*A Living Planet. Measured Through Time.* — platform analisis perubahan bumi berbasis citra satelit.
+
+Ini **MVP**, bukan seluruh spesifikasi. Yang sudah jalan: satu alur lengkap dengan data satelit nyata untuk
+Kota Semarang (musim kemarau 2019, 2021, 2024, 2026), aplikasi web dwibahasa, API analisis, laporan, dan ekspor GIS.
+Semua angka luas adalah **estimasi peta awal**: belum ada data referensi lapangan.
+
+## Menjalankan
+
+```bash
+pip install -r requirements.txt
+python scripts/run_pilot.py              # unduh Sentinel-2, klasifikasi, laporan (±5 menit di 2 core CPU bila data sudah di-cache; unduhan pertama lebih lama, cache ±3 GB)
+python scripts/publish_web_data.py       # salin hasil ke web/public/data/semarang
+cd web && npm install && npm run build && cd ..
+uvicorn api.main:app                     # http://localhost:8000 (web + API)
+python -m pytest -q
+```
+
+Pengembangan frontend: `cd web && NEXT_PUBLIC_API_URL=http://localhost:8000 npm run dev`.
+
+## Konfigurasi API (variabel lingkungan)
+
+| Variabel | Fungsi | Default |
+|---|---|---|
+| `EARTHPULSE_API_KEY` | wajib header `X-API-Key` untuk menjalankan/menghapus analisis | kosong (terbuka) |
+| `EARTHPULSE_MAX_AREA_KM2` | batas luas area | 150 |
+| `EARTHPULSE_DATA` | folder cache dan hasil | `data/` |
+| `EARTHPULSE_CORS` | origin yang diizinkan | `http://localhost:3000` |
+
+## Deployment
+
+- **Statis saja** (tanpa analisis baru): unggah `web/out/` ke hosting statis mana pun. Halaman pilot, peta, 3D,
+  katalog, dan unduhan berfungsi; tombol analisis menjelaskan bahwa backend tidak tersedia.
+- **Lengkap**: `docker build -t earthpulse . && docker run -p 8000:8000 -v ep-data:/app/data earthpulse`
+  (Dockerfile belum diuji). Sediakan minimal 2 vCPU, 4 GB RAM.
+- API **tidak** punya akun pengguna atau isolasi tenant. Jangan dibuka ke publik tanpa proxy berautentikasi.
+- Server tile dan pencarian OpenStreetMap publik hanya untuk pemakaian ringan; ganti penyedia untuk produksi.
+
+## Struktur
+
+`engine/earthpulse/` mesin analisis · `api/` FastAPI · `web/` Next.js + MapLibre · `scripts/` · `tests/` ·
+`notebooks/` · `docs/` · `data/aoi/` batas wilayah (OSM, ODbL)
+
+Lihat `docs/METHODOLOGY.md`, `docs/LIMITATIONS.md`, `docs/DATA_SOURCES.md`, `docs/STATUS.md`.

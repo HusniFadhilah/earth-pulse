@@ -1,0 +1,7 @@
+data/cache
+data/runs/job-*
+web/node_modules
+web/.next
+web/out
+**/__pycache__
+.env

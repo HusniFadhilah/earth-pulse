@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Copy a finished run into web/public so the static app can serve it without a backend."""
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+src, dst = ROOT / "data/runs/semarang", ROOT / "web/public/data/semarang"
+shutil.rmtree(dst, ignore_errors=True)
+dst.mkdir(parents=True)
+for d in ("web", "reports", "tables", "vectors"):
+    shutil.copytree(src / d, dst / d)
+(dst / "rasters").mkdir()
+for pattern in ("landcover_*.tif", "confidence_*.tif", "transitions_*.tif", "dndvi_*.tif"):
+    for f in (src / "rasters").glob(pattern):
+        shutil.copy(f, dst / "rasters" / f.name)
+for f in ("summary.json", "manifest.json", "aoi.geojson"):
+    shutil.copy(src / f, dst / f)
+shutil.copy(ROOT / "data/aoi/kecamatan.geojson", dst / "kecamatan.geojson")
+print(sum(p.stat().st_size for p in dst.rglob("*") if p.is_file()) / 1e6, "MB")
